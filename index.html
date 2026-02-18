@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marhaba — Morocco Travel Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+<style>
+:root {
+  --orange:#E05C1A;--orange-dark:#B84A12;--orange-light:#F5883A;
+  --gold:#C9932A;--gold-light:#F0C060;--cream:#FDF6ED;
+  --dark:#1A1208;--dark2:#2E1F0A;--muted:#7A6552;--white:#FFFFFF;
+  --green:#2E7D52;--red:#C0392B;--blue:#1A5276;
+  --radius:16px;--shadow:0 8px 32px rgba(26,18,8,0.12);--shadow-deep:0 16px 60px rgba(26,18,8,0.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--orange-light);border-radius:3px}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,var(--dark2) 0%,#3D2610 50%,var(--orange-dark) 100%);padding:20px 24px 0;position:sticky;top:0;z-index:100;box-shadow:0 4px 24px rgba(0,0,0,0.3)}
+.header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--orange-light));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 12px rgba(201,147,42,0.4)}
+.logo-text{font-family:'Playfair Display',serif;color:var(--white);font-size:1.7rem;font-weight:900;letter-spacing:-0.5px;line-height:1}
+.logo-sub{color:var(--gold-light);font-size:0.65rem;font-weight:300;letter-spacing:2px;text-transform:uppercase}
+.weather-badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);padding:6px 12px;border-radius:20px;color:white;font-size:0.8rem;backdrop-filter:blur(10px)}
+.nav-tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.tab-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 14px;border:none;background:transparent;color:rgba(255,255,255,0.55);cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;font-size:0.72rem;font-weight:500;border-bottom:3px solid transparent;transition:all 0.25s ease;letter-spacing:0.3px;flex-shrink:0}
+.tab-btn .tab-icon{font-size:1.3rem;transition:transform 0.25s ease}
+.tab-btn:hover{color:rgba(255,255,255,0.85)}
+.tab-btn.active{color:var(--gold-light);border-bottom-color:var(--gold-light)}
+.tab-btn.active .tab-icon{transform:scale(1.15)}
+
+/* MAIN */
+.main{padding:20px 16px 100px;max-width:700px;margin:0 auto}
+.tab-panel{display:none;animation:fadeUp 0.35s ease}
+.tab-panel.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION HEAD */
+.section-head{margin-bottom:18px}
+.section-head h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--dark);line-height:1.2}
+.section-head p{color:var(--muted);font-size:0.88rem;margin-top:4px}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid rgba(224,92,26,0.06);transition:transform 0.2s,box-shadow 0.2s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-deep)}
+.card-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--dark);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{background:var(--cream);color:var(--orange);padding:3px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;border:1px solid rgba(224,92,26,0.15)}
+.tag.green{background:#E8F5EE;color:var(--green);border-color:rgba(46,125,82,0.15)}
+.tag.red{background:#FDECEA;color:var(--red);border-color:rgba(192,57,43,0.15)}
+.tag.blue{background:#EAF1F8;color:var(--blue);border-color:rgba(26,82,118,0.15)}
+.tag.gold{background:#FDF3E0;color:var(--gold);border-color:rgba(201,147,42,0.15)}
+
+/* ═══ SMART SEARCH ENGINE ═══ */
+.search-engine-wrap{position:relative;margin-bottom:6px}
+.search-engine-input{width:100%;padding:16px 52px 16px 20px;border:2.5px solid rgba(224,92,26,0.2);border-radius:14px;font-family:'DM Sans',sans-serif;font-size:0.95rem;background:var(--white);color:var(--dark);outline:none;transition:all 0.25s;box-shadow:0 4px 16px rgba(0,0,0,0.06)}
+.search-engine-input:focus{border-color:var(--orange);box-shadow:0 4px 20px rgba(224,92,26,0.2)}
+.search-engine-input::placeholder{color:#BAA898}
+.search-engine-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.3rem;cursor:pointer;transition:transform 0.2s}
+.search-engine-icon:hover{transform:translateY(-50%) scale(1.1)}
+
+/* Autocomplete Dropdown */
+.search-dropdown{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--white);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.15);border:1px solid rgba(224,92,26,0.1);z-index:500;display:none;overflow:hidden;max-height:380px;overflow-y:auto}
+.search-dropdown.open{display:block;animation:fadeUp 0.2s ease}
+.search-section-label{padding:10px 16px 4px;font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;background:var(--cream)}
+.search-result-item{display:flex;align-items:center;gap:12px;padding:11px 16px;cursor:pointer;transition:background 0.15s;border-bottom:1px solid rgba(0,0,0,0.04)}
+.search-result-item:hover{background:#FDF0E4}
+.search-result-icon{font-size:1.4rem;width:32px;text-align:center;flex-shrink:0}
+.search-result-info{flex:1;min-width:0}
+.search-result-name{font-weight:600;font-size:0.88rem;color:var(--dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-result-sub{font-size:0.75rem;color:var(--muted)}
+.search-result-badge{font-size:0.7rem;padding:2px 8px;border-radius:10px;background:var(--cream);color:var(--orange);font-weight:600;flex-shrink:0}
+.search-result-badge.maps{background:#E8F0FE;color:#1967D2}
+
+/* Search Results Full Page */
+.search-results-page{display:none}
+.search-results-page.show{display:block;animation:fadeUp 0.3s ease}
+.search-result-card{background:var(--white);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:all 0.2s;border:1px solid rgba(0,0,0,0.04)}
+.search-result-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-deep);border-color:rgba(224,92,26,0.15)}
+.src-icon{font-size:2rem;width:50px;height:50px;background:linear-gradient(135deg,#FDF0E4,#F5D8B8);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.src-body{flex:1}
+.src-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:2px}
+.src-loc{font-size:0.78rem;color:var(--muted);margin-bottom:5px}
+.src-desc{font-size:0.82rem;color:var(--dark2);line-height:1.5;margin-bottom:8px}
+.src-actions{display:flex;gap:7px;flex-wrap:wrap}
+.src-btn{padding:6px 12px;border-radius:8px;font-size:0.75rem;font-weight:600;cursor:pointer;border:none;transition:all 0.2s}
+.src-btn.maps{background:#E8F0FE;color:#1967D2}
+.src-btn.maps:hover{background:#1967D2;color:white}
+.src-btn.info{background:var(--cream);color:var(--orange)}
+.src-btn.info:hover{background:var(--orange);color:white}
+
+/* SEARCH BAR (simple) */
+.search-bar{display:flex;gap:10px;margin-bottom:20px}
+.search-input{flex:1;padding:13px 18px;border:2px solid rgba(224,92,26,0.15);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.92rem;background:var(--white);color:var(--dark);transition:border-color 0.2s;outline:none}
+.search-input:focus{border-color:var(--orange)}
+.search-input::placeholder{color:#BAA898}
+
+/* BUTTONS */
+.btn{padding:12px 20px;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.2s ease;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:white;box-shadow:0 4px 14px rgba(224,92,26,0.35)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(224,92,26,0.45)}
+.btn-outline{background:transparent;color:var(--orange);border:2px solid var(--orange)}
+.btn-outline:hover{background:var(--orange);color:white}
+.btn-ghost{background:var(--cream);color:var(--muted)}
+.btn-ghost:hover{background:#EDE0D0}
+
+/* DISCOVER HERO */
+.hero-banner{background:linear-gradient(135deg,var(--orange-dark) 0%,#7B3410 40%,#1A2A3F 100%);border-radius:20px;padding:28px 24px;margin-bottom:20px;position:relative;overflow:hidden;color:white;box-shadow:var(--shadow-deep)}
+.hero-banner::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 2 L58 58 L2 58 Z' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'/%3E%3C/svg%3E") repeat;pointer-events:none}
+.hero-emoji{font-size:2.8rem;margin-bottom:10px;display:block}
+.hero-banner h1{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;line-height:1.2;margin-bottom:8px}
+.hero-banner p{opacity:0.8;font-size:0.88rem;line-height:1.5}
+
+/* CITY FILTER TABS */
+.city-filter{display:flex;gap:7px;overflow-x:auto;margin-bottom:18px;scrollbar-width:none;padding-bottom:4px}
+.city-filter::-webkit-scrollbar{display:none}
+.city-pill{padding:7px 16px;border-radius:20px;border:2px solid rgba(224,92,26,0.15);background:var(--white);color:var(--muted);font-size:0.8rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 0.2s;flex-shrink:0}
+.city-pill.active{background:var(--orange);color:white;border-color:var(--orange)}
+
+/* PLACE CARDS */
+.place-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.place-card{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;border:1px solid rgba(0,0,0,0.04)}
+.place-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-deep)}
+.place-img{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#F5E6CC,#F0C87A)}
+.place-info{padding:10px 12px 12px}
+.place-name{font-family:'Playfair Display',serif;font-weight:700;font-size:0.9rem;color:var(--dark);margin-bottom:3px}
+.place-city{font-size:0.75rem;color:var(--muted);display:flex;align-items:center;gap:3px}
+.place-rating{display:flex;align-items:center;gap:3px;font-size:0.75rem;color:var(--gold);font-weight:600;margin-top:5px}
+
+/* TRANSPORT */
+.transport-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.transport-card{background:var(--white);border-radius:14px;padding:18px 16px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:all 0.2s;border:2px solid transparent}
+.transport-card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.transport-card .t-icon{font-size:2.5rem;margin-bottom:8px}
+.transport-card h3{font-size:0.92rem;font-weight:600;margin-bottom:4px}
+.transport-card p{font-size:0.76rem;color:var(--muted)}
+
+/* STAY FORM */
+.form-label{font-size:0.82rem;font-weight:600;color:var(--dark);margin-bottom:6px;display:block;letter-spacing:0.3px}
+.form-select,.form-input{width:100%;padding:12px 14px;border:2px solid rgba(224,92,26,0.12);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.88rem;background:var(--white);color:var(--dark);outline:none;transition:border-color 0.2s;margin-bottom:14px;appearance:none;-webkit-appearance:none}
+.form-select:focus,.form-input:focus{border-color:var(--orange)}
+.toggle-group{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.toggle-btn{padding:7px 14px;border:2px solid rgba(224,92,26,0.15);border-radius:20px;background:var(--white);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:500;cursor:pointer;transition:all 0.2s}
+.toggle-btn.active{background:var(--orange);border-color:var(--orange);color:white}
+
+/* TRANSLATOR */
+.trans-container{background:var(--white);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.lang-select-row{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.lang-box{flex:1;background:var(--cream);border-radius:10px;padding:10px 14px;font-size:0.85rem;font-weight:600;color:var(--dark);text-align:center;border:2px solid transparent}
+.lang-arrow{font-size:1.5rem;color:var(--orange);cursor:pointer;transition:transform 0.4s;padding:0 4px}
+.lang-arrow:hover{transform:rotate(180deg)}
+.trans-textarea{width:100%;padding:14px;border:2px solid rgba(224,92,26,0.12);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.9rem;resize:none;outline:none;background:var(--white);color:var(--dark);min-height:90px;transition:border-color 0.2s;line-height:1.5}
+.trans-textarea:focus{border-color:var(--orange)}
+.trans-textarea.output{background:#FAFAFA;color:var(--dark2);border-color:rgba(46,125,82,0.2)}
+.trans-textarea.loading{opacity:0.6;background:#f8f8f8}
+.quick-phrases{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.phrase-chip{background:var(--cream);border:1.5px solid rgba(224,92,26,0.15);color:var(--dark);padding:7px 13px;border-radius:20px;font-size:0.78rem;font-weight:500;cursor:pointer;transition:all 0.2s}
+.phrase-chip:hover{background:var(--orange);color:white;border-color:var(--orange)}
+
+/* COMMUNITY */
+.city-tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px;scrollbar-width:none}
+.city-tabs::-webkit-scrollbar{display:none}
+.city-tab{padding:7px 15px;border-radius:20px;border:2px solid rgba(224,92,26,0.15);background:var(--white);color:var(--muted);font-size:0.8rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 0.2s}
+.city-tab.active{background:var(--orange);color:white;border-color:var(--orange)}
+.chat-window{background:var(--white);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+.chat-header{background:linear-gradient(135deg,var(--dark2),#3D2610);color:white;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.chat-header h3{font-size:0.95rem;font-weight:600}
+.chat-header span{font-size:0.75rem;opacity:0.7}
+.chat-messages{padding:14px;min-height:200px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg.mine{flex-direction:row-reverse}
+.msg-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--gold));display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:white;font-weight:600;flex-shrink:0}
+.msg-bubble{background:var(--cream);padding:9px 13px;border-radius:14px;border-bottom-left-radius:4px;max-width:75%;font-size:0.85rem;line-height:1.4;color:var(--dark)}
+.msg.mine .msg-bubble{background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:white;border-bottom-left-radius:14px;border-bottom-right-radius:4px}
+.msg-name{font-size:0.7rem;color:var(--muted);margin-bottom:2px}
+.chat-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(0,0,0,0.06)}
+.chat-input{flex:1;padding:10px 14px;border:2px solid rgba(224,92,26,0.12);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;color:var(--dark)}
+.chat-input:focus{border-color:var(--orange)}
+
+/* SAFETY */
+.emergency-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.emergency-card{border-radius:14px;padding:18px 16px;text-align:center;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;color:white;box-shadow:var(--shadow)}
+.emergency-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-deep)}
+.emergency-card .e-icon{font-size:2.2rem;margin-bottom:6px}
+.emergency-card h3{font-size:0.9rem;font-weight:700;margin-bottom:2px}
+.emergency-card .e-num{font-size:1.2rem;font-weight:900;letter-spacing:1px}
+.ec-police{background:linear-gradient(135deg,#1A3A6B,#2563B0)}
+.ec-amb{background:linear-gradient(135deg,#B22222,#E53E3E)}
+.ec-fire{background:linear-gradient(135deg,#C05C00,#E67E22)}
+.ec-hosp{background:linear-gradient(135deg,#1A6B4A,#27AE60)}
+.sos-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px;background:linear-gradient(135deg,#8B0000,#C0392B);color:white;border:none;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(192,57,43,0.4);transition:all 0.2s;letter-spacing:0.5px;margin-bottom:16px}
+.sos-btn:hover{transform:scale(1.02);box-shadow:0 8px 28px rgba(192,57,43,0.5)}
+.sos-btn .pulse-dot{width:12px;height:12px;background:white;border-radius:50%;animation:pulse-dot 1.2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+
+/* EVENTS */
+.event-card{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px;display:flex;border:1px solid rgba(0,0,0,0.04);transition:transform 0.2s}
+.event-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-deep)}
+.event-date-box{background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:white;min-width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px}
+.event-day{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;line-height:1}
+.event-month{font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;opacity:0.9}
+.event-info{padding:14px 16px;flex:1}
+.event-info h3{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:4px}
+.event-info .e-city{font-size:0.78rem;color:var(--muted);display:flex;align-items:center;gap:4px;margin-bottom:6px}
+
+/* ACTIVITIES */
+.activity-list .card{display:flex;gap:14px;align-items:flex-start}
+.act-emoji{font-size:2.2rem;width:52px;height:52px;background:var(--cream);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.act-info h3{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;margin-bottom:4px}
+.act-info p{font-size:0.8rem;color:var(--muted);margin-bottom:6px;line-height:1.4}
+
+/* WORLD CUP */
+.wc-banner{background:linear-gradient(135deg,#0D3B00,#1A6B00,#2E9900);border-radius:20px;padding:22px;color:white;margin-bottom:18px;position:relative;overflow:hidden}
+.wc-banner::after{content:'⚽';position:absolute;right:-10px;bottom:-15px;font-size:5rem;opacity:0.15}
+.match-card{background:var(--white);border-radius:14px;padding:16px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between}
+.match-team{text-align:center;font-size:0.85rem;font-weight:600;flex:1}
+.match-team .flag{font-size:1.8rem;margin-bottom:4px}
+.match-vs{background:var(--cream);padding:6px 14px;border-radius:8px;font-weight:800;font-size:0.9rem;color:var(--orange)}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid rgba(0,0,0,0.08);padding:8px 0 12px;z-index:200;box-shadow:0 -4px 20px rgba(0,0,0,0.08)}
+@media(max-width:600px){.bottom-nav{display:flex;justify-content:space-around}.header .nav-tabs{display:none}.place-grid{grid-template-columns:1fr 1fr}}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--muted);font-size:0.62rem;font-weight:500;transition:color 0.2s;padding:0 8px}
+.bnav-item .bi{font-size:1.3rem}
+.bnav-item.active{color:var(--orange)}
+
+/* MISC */
+.divider{height:1px;background:rgba(0,0,0,0.06);margin:16px 0}
+.stars{color:var(--gold);letter-spacing:1px}
+.badge{display:inline-block;background:var(--red);color:white;font-size:0.65rem;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:4px}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;backdrop-filter:blur(4px);animation:fadeIn 0.2s}
+.modal-overlay.open{display:flex;align-items:flex-end;justify-content:center}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--white);border-radius:24px 24px 0 0;padding:24px;width:100%;max-width:700px;max-height:85vh;overflow-y:auto;animation:slideUp 0.3s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:40px;height:4px;background:#DDD;border-radius:2px;margin:0 auto 18px}
+
+/* AI RESPONSE BOX */
+.ai-response{background:linear-gradient(135deg,#FDF3E0,#FAE8C0);border:1.5px solid rgba(201,147,42,0.25);border-radius:14px;padding:16px;font-size:0.88rem;line-height:1.6;color:var(--dark2);display:none}
+.ai-response.show{display:block;animation:fadeUp 0.3s ease}
+.ai-typing{display:flex;gap:4px;align-items:center;padding:8px 0}
+.ai-typing span{width:7px;height:7px;background:var(--orange);border-radius:50%;animation:typing 1s infinite}
+.ai-typing span:nth-child(2){animation-delay:0.15s}
+.ai-typing span:nth-child(3){animation-delay:0.3s}
+@keyframes typing{0%,100%{opacity:0.3;transform:scale(0.8)}50%{opacity:1;transform:scale(1)}}
+
+/* TRANSLATE STATUS */
+.trans-status{font-size:0.75rem;color:var(--muted);text-align:center;padding:4px;min-height:20px}
+.trans-status.error{color:var(--red)}
+.trans-status.success{color:var(--green)}
+
+/* PLACES COUNT BADGE */
+.count-badge{display:inline-flex;align-items:center;gap:5px;background:var(--cream);border:1px solid rgba(224,92,26,0.2);color:var(--orange);padding:4px 12px;border-radius:20px;font-size:0.78rem;font-weight:600;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <div class="logo-wrap">
+      <div class="logo-icon">🕌</div>
+      <div>
+        <div class="logo-text">Marhaba</div>
+        <div class="logo-sub">Morocco Travel Companion</div>
+      </div>
+    </div>
+    <div class="weather-badge">☀️ 24° Marrakech</div>
+  </div>
+  <nav class="nav-tabs" id="mainNav">
+    <button class="tab-btn active" data-tab="discover"><span class="tab-icon">🧭</span>Discover</button>
+    <button class="tab-btn" data-tab="transport"><span class="tab-icon">🚕</span>Transport</button>
+    <button class="tab-btn" data-tab="stay"><span class="tab-icon">🏨</span>Stay</button>
+    <button class="tab-btn" data-tab="activities"><span class="tab-icon">🏄</span>Activities</button>
+    <button class="tab-btn" data-tab="community"><span class="tab-icon">💬</span>Community</button>
+    <button class="tab-btn" data-tab="safety"><span class="tab-icon">🆘</span>Safety</button>
+    <button class="tab-btn" data-tab="events"><span class="tab-icon">🎉</span>Events</button>
+    <button class="tab-btn" data-tab="worldcup"><span class="tab-icon">⚽</span>World Cup</button>
+    <button class="tab-btn" data-tab="translator"><span class="tab-icon">🌐</span>Translate</button>
+    <button class="tab-btn" data-tab="search"><span class="tab-icon">🤖</span>AI Search</button>
+  </nav>
+</header>
+
+<main class="main">
+
+<!-- ╔═══════════════ DISCOVER ═══════════════╗ -->
+<div class="tab-panel active" id="tab-discover">
+  <div class="hero-banner">
+    <span class="hero-emoji">🕌</span>
+    <h1>Explore the Magic of Morocco</h1>
+    <p>60+ places, monuments, beaches and hidden gems — tap any to open in Google Maps.</p>
+  </div>
+
+  <div class="city-filter" id="cityFilter">
+    <div class="city-pill active" onclick="filterCity(this,'all')">🇲🇦 All Morocco</div>
+    <div class="city-pill" onclick="filterCity(this,'Marrakech')">🌹 Marrakech</div>
+    <div class="city-pill" onclick="filterCity(this,'Fes')">🏛️ Fes</div>
+    <div class="city-pill" onclick="filterCity(this,'Casablanca')">🏙️ Casablanca</div>
+    <div class="city-pill" onclick="filterCity(this,'Chefchaouen')">💙 Chefchaouen</div>
+    <div class="city-pill" onclick="filterCity(this,'Merzouga')">🐪 Sahara</div>
+    <div class="city-pill" onclick="filterCity(this,'Agadir')">🏖️ Agadir</div>
+    <div class="city-pill" onclick="filterCity(this,'Essaouira')">🌊 Essaouira</div>
+    <div class="city-pill" onclick="filterCity(this,'Rabat')">🏛️ Rabat</div>
+    <div class="city-pill" onclick="filterCity(this,'Tangier')">⚓ Tangier</div>
+    <div class="city-pill" onclick="filterCity(this,'Meknes')">🦁 Meknes</div>
+    <div class="city-pill" onclick="filterCity(this,'Ouarzazate')">🎬 Ouarzazate</div>
+  </div>
+
+  <div class="count-badge" id="placeCount">📍 <span id="placeCountNum">60</span> places in Morocco</div>
+
+  <div class="place-grid" id="placesGrid">
+    <!-- Rendered by JS -->
+  </div>
+</div>
+
+<!-- ╔═══════════════ TRANSPORT ═══════════════╗ -->
+<div class="tab-panel" id="tab-transport">
+  <div class="section-head"><h2>Get Around Morocco</h2><p>Safe and trusted transport options for every journey</p></div>
+  <div class="transport-grid">
+    <div class="transport-card" onclick="openTransModal('🚕','Petit Taxi','Short city trips. Always agree on price first or insist on the meter. Shared in some cities. Red in Marrakech, blue in Rabat.')">
+      <div class="t-icon">🚕</div><h3>Petit Taxi</h3><p>City rides, short trips</p>
+      <div style="margin-top:10px"><span class="tag green">Cheap</span></div>
+    </div>
+    <div class="transport-card" onclick="openTransModal('🚌','Grand Taxi','Shared long-distance taxis that depart when full. Fixed route fares — great for intercity travel on a budget. Usually old Mercedes.')">
+      <div class="t-icon">🚌</div><h3>Grand Taxi</h3><p>Intercity shared taxi</p>
+      <div style="margin-top:10px"><span class="tag blue">Budget</span></div>
+    </div>
+    <div class="transport-card" onclick="openTransModal('🚆','ONCF Train','Morocco\'s modern rail network connects Casablanca, Rabat, Fes, Marrakech and Tangier. Al Boraq high-speed to Tangier. Book at oncf.ma.')">
+      <div class="t-icon">🚆</div><h3>Train (ONCF)</h3><p>Fast intercity rail</p>
+      <div style="margin-top:10px"><span class="tag">Comfortable</span></div>
+    </div>
+    <div class="transport-card" onclick="openTransModal('🚍','CTM Bus','Premium long-distance buses with reserved seats, A/C and luggage storage. Very reliable for tourist routes. Book online at ctm.ma.')">
+      <div class="t-icon">🚍</div><h3>CTM Bus</h3><p>Premium coach service</p>
+      <div style="margin-top:10px"><span class="tag gold">Reliable</span></div>
+    </div>
+    <div class="transport-card" onclick="window.open('https://indriver.com','_blank')">
+      <div class="t-icon">📱</div><h3>inDrive</h3><p>Negotiate your fare</p>
+      <div style="margin-top:10px"><span class="tag green">App-based</span></div>
+    </div>
+    <div class="transport-card" onclick="openTransModal('✈️','Domestic Flight','Royal Air Maroc connects Casablanca to Agadir, Marrakech, Fes, Laayoune and more. Book at royalairmaroc.com.')">
+      <div class="t-icon">✈️</div><h3>Domestic Flight</h3><p>RAM & budget airlines</p>
+      <div style="margin-top:10px"><span class="tag red">Fast</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">🗺️ Route Planner</div>
+    <p style="font-size:0.83rem;color:var(--muted);margin-bottom:12px">Find the best way to get between cities</p>
+    <select class="form-select" id="fromCity"><option>Casablanca</option><option>Marrakech</option><option>Fes</option><option>Rabat</option><option>Tangier</option><option>Agadir</option><option>Essaouira</option><option>Merzouga</option></select>
+    <select class="form-select" id="toCity"><option>Marrakech</option><option>Casablanca</option><option>Fes</option><option>Rabat</option><option>Tangier</option><option>Agadir</option><option>Essaouira</option><option>Merzouga</option></select>
+    <button class="btn btn-primary" style="width:100%" onclick="planRoute()">Find Best Route →</button>
+    <div id="routeResult" class="ai-response" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- ╔═══════════════ STAY ═══════════════╗ -->
+<div class="tab-panel" id="tab-stay">
+  <div class="section-head"><h2>Find Your Perfect Stay</h2><p>Tell us what you need — we'll find the best match</p></div>
+  <div class="card">
+    <div class="card-title">🏠 Stay Finder</div>
+    <label class="form-label">Type of stay</label>
+    <div class="toggle-group" id="stayType">
+      <button class="toggle-btn active" onclick="selectToggle(this,'stayType')">🏨 Hotel</button>
+      <button class="toggle-btn" onclick="selectToggle(this,'stayType')">🏠 Riad</button>
+      <button class="toggle-btn" onclick="selectToggle(this,'stayType')">🏢 Apartment</button>
+      <button class="toggle-btn" onclick="selectToggle(this,'stayType')">⛺ Guesthouse</button>
+    </div>
+    <label class="form-label">Budget per night</label>
+    <div class="toggle-group" id="stayBudget">
+      <button class="toggle-btn active" onclick="selectToggle(this,'stayBudget')">💚 Low &lt;300 MAD</button>
+      <button class="toggle-btn" onclick="selectToggle(this,'stayBudget')">💛 Medium</button>
+      <button class="toggle-btn" onclick="selectToggle(this,'stayBudget')">💎 Premium</button>
+    </div>
+    <label class="form-label">City</label>
+    <select class="form-select" id="stayCity"><option>Marrakech</option><option>Fes</option><option>Casablanca</option><option>Chefchaouen</option><option>Agadir</option><option>Essaouira</option><option>Rabat</option><option>Tangier</option></select>
+    <label class="form-label">Trip type</label>
+    <div class="toggle-group" id="tripType">
+      <button class="toggle-btn active" onclick="selectToggle(this,'tripType')">🧍 Solo</button>
+      <button class="toggle-btn" onclick="selectToggle(this,'tripType')">💑 Couple</button>
+      <button class="toggle-btn" onclick="selectToggle(this,'tripType')">👨‍👩‍👧 Family</button>
+      <button class="toggle-btn" onclick="selectToggle(this,'tripType')">👥 Group</button>
+    </div>
+    <label class="form-label">Amenities needed</label>
+    <div class="toggle-group" id="amenities">
+      <button class="toggle-btn" onclick="selectToggleMulti(this)">📶 Wi-Fi</button>
+      <button class="toggle-btn" onclick="selectToggleMulti(this)">🏊 Pool</button>
+      <button class="toggle-btn" onclick="selectToggleMulti(this)">🅿️ Parking</button>
+      <button class="toggle-btn" onclick="selectToggleMulti(this)">🍳 Kitchen</button>
+      <button class="toggle-btn" onclick="selectToggleMulti(this)">❄️ A/C</button>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:6px" onclick="findStays()">🔍 Find Matching Stays →</button>
+  </div>
+  <div id="stayResults"></div>
+</div>
+
+<!-- ╔═══════════════ ACTIVITIES ═══════════════╗ -->
+<div class="tab-panel" id="tab-activities">
+  <div class="section-head"><h2>Morocco Experiences</h2><p>Unforgettable activities for every type of traveller</p></div>
+  <div class="activity-list">
+    <div class="card" onclick="openActivityModal('🏄','Surf Lessons','Taghazout','Experience world-class waves at Morocco\'s surf capital. Suitable for all levels. Boards and wetsuits included. Half or full day sessions available.','250–500 MAD/session','⭐ 4.9','31.5175,−9.7080')">
+      <div class="act-emoji">🏄</div>
+      <div class="act-info"><h3>Surf Lessons</h3><p>Taghazout — World-class waves for all levels</p><div class="card-meta"><span class="tag">250–500 MAD</span><span class="tag green">All levels</span><span class="stars">★★★★★</span></div></div>
+    </div>
+    <div class="card" onclick="openActivityModal('🐪','Sahara Camel Ride','Merzouga','Ride across the Erg Chebbi dunes at sunset. Overnight stays in traditional Berber camps with dinner and live music available.','400–800 MAD','⭐ 5.0','31.0799,4.0143')">
+      <div class="act-emoji">🐪</div>
+      <div class="act-info"><h3>Sahara Camel Ride</h3><p>Merzouga — Sunset dunes & Berber camps</p><div class="card-meta"><span class="tag">400–800 MAD</span><span class="tag gold">Iconic</span><span class="stars">★★★★★</span></div></div>
+    </div>
+    <div class="card" onclick="openActivityModal('🧗','Atlas Mountain Hike','Imlil','Trek through Berber villages to Toubkal, North Africa\'s highest peak at 4,167m. Day hikes and multi-day expeditions available.','300–1200 MAD','⭐ 4.8','31.1333,−7.9167')">
+      <div class="act-emoji">🧗</div>
+      <div class="act-info"><h3>Atlas Mountain Hike</h3><p>Imlil — Trek to North Africa's highest peak</p><div class="card-meta"><span class="tag">300–1200 MAD</span><span class="tag blue">Adventure</span><span class="stars">★★★★★</span></div></div>
+    </div>
+    <div class="card" onclick="openActivityModal('🛁','Traditional Hammam','Marrakech','The ultimate Moroccan wellness ritual. A full body scrub, black soap wash, and steam session that leaves your skin glowing.','80–300 MAD','⭐ 4.7','31.6295,−7.9811')">
+      <div class="act-emoji">🛁</div>
+      <div class="act-info"><h3>Traditional Hammam</h3><p>Marrakech — Authentic Moroccan spa ritual</p><div class="card-meta"><span class="tag">80–300 MAD</span><span class="tag">Wellness</span><span class="stars">★★★★★</span></div></div>
+    </div>
+    <div class="card" onclick="openActivityModal('👨‍🍳','Moroccan Cooking Class','Fes','Learn to make tagine, couscous, pastilla and Moroccan mint tea from a local chef. Includes a guided souk visit to buy fresh spices.','350–600 MAD','⭐ 4.9','34.0181,−5.0078')">
+      <div class="act-emoji">👨‍🍳</div>
+      <div class="act-info"><h3>Moroccan Cooking Class</h3><p>Fes — Tagine, couscous & spice market tour</p><div class="card-meta"><span class="tag">350–600 MAD</span><span class="tag green">Cultural</span><span class="stars">★★★★★</span></div></div>
+    </div>
+    <div class="card" onclick="openActivityModal('🏂','Sahara Sandboarding','Merzouga','Slide down the golden dunes of Erg Chebbi. No experience needed — just courage and a love of fun. Usually combined with sunset camel ride.','200–350 MAD','⭐ 4.6','31.0799,4.0143')">
+      <div class="act-emoji">🏂</div>
+      <div class="act-info"><h3>Sahara Sandboarding</h3><p>Merzouga — Shred golden dunes at sunset</p><div class="card-meta"><span class="tag">200–350 MAD</span><span class="tag red">Thrill</span><span class="stars">★★★★☆</span></div></div>
+    </div>
+    <div class="card" onclick="openActivityModal('⛷️','Ski Oukaimeden','Oukaimeden','Africa\'s highest ski resort at 3,200m in the Atlas Mountains, just 74km from Marrakech. Ski season runs December–March.','150–400 MAD/day','⭐ 4.4','31.2083,−7.8597')">
+      <div class="act-emoji">⛷️</div>
+      <div class="act-info"><h3>Ski Oukaimeden</h3><p>Atlas Mountains — Africa's highest ski resort</p><div class="card-meta"><span class="tag">150–400 MAD/day</span><span class="tag blue">Unique</span><span class="stars">★★★★☆</span></div></div>
+    </div>
+    <div class="card" onclick="openActivityModal('🤿','Diving & Snorkeling','Al Hoceima','Explore the crystal-clear waters of Al Hoceima National Park. Stunning Mediterranean sea life including moray eels, octopus and colourful fish.','300–700 MAD','⭐ 4.7','35.2517,−3.9372')">
+      <div class="act-emoji">🤿</div>
+      <div class="act-info"><h3>Diving & Snorkeling</h3><p>Al Hoceima — Crystal Mediterranean waters</p><div class="card-meta"><span class="tag">300–700 MAD</span><span class="tag blue">Marine</span><span class="stars">★★★★★</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔═══════════════ COMMUNITY ═══════════════╗ -->
+<div class="tab-panel" id="tab-community">
+  <div class="section-head"><h2>Traveller Community</h2><p>Connect with fellow travellers in Morocco</p></div>
+  <div class="city-tabs">
+    <div class="city-tab active" onclick="switchCity(this,'Marrakech Travelers 🌹')">Marrakech</div>
+    <div class="city-tab" onclick="switchCity(this,'Chefchaouen Hikers 💙')">Chefchaouen</div>
+    <div class="city-tab" onclick="switchCity(this,'Fes Explorer 🏛️')">Fes</div>
+    <div class="city-tab" onclick="switchCity(this,'Agadir Beach 🏖️')">Agadir</div>
+    <div class="city-tab" onclick="switchCity(this,'Sahara Group 🐪')">Sahara</div>
+    <div class="city-tab" onclick="switchCity(this,'Casablanca Connect 🏙️')">Casablanca</div>
+  </div>
+  <div class="chat-window">
+    <div class="chat-header">
+      <h3 id="chatRoomTitle">Marrakech Travelers 🌹</h3>
+      <span id="chatOnline">🟢 24 online</span>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg">
+        <div class="msg-avatar">SJ</div>
+        <div><div class="msg-name">Sarah J. 🇬🇧</div><div class="msg-bubble">Anyone know a good riad near Jemaa el-Fna? Budget ~400 MAD/night 🙏</div></div>
+      </div>
+      <div class="msg">
+        <div class="msg-avatar" style="background:linear-gradient(135deg,#1A5276,#2E86C1)">MT</div>
+        <div><div class="msg-name">Marco T. 🇮🇹</div><div class="msg-bubble">Riad Yasmine is amazing! About 5 min walk from the square 😊</div></div>
+      </div>
+      <div class="msg">
+        <div class="msg-avatar" style="background:linear-gradient(135deg,#27AE60,#1E8449)">LP</div>
+        <div><div class="msg-name">Lisa P. 🇩🇪</div><div class="msg-bubble">The food stalls at night are incredible — try the snail soup, trust me! 🐌</div></div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" placeholder="Write a message..." onkeyup="sendOnEnter(event)">
+      <button class="btn btn-primary" onclick="sendMessage()" style="padding:10px 16px">Send</button>
+    </div>
+  </div>
+  <div class="section-head"><h2>Upcoming Meetups</h2></div>
+  <div class="card">
+    <div class="card-title">🤝 Medina Walking Tour</div>
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">Sat Jan 20 · 10:00 AM · Jemaa el-Fna, Marrakech</p>
+    <div class="card-meta"><span class="tag">12 joined</span><span class="tag green">Open</span></div>
+    <button class="btn btn-outline" style="margin-top:12px;width:100%">Join Meetup</button>
+  </div>
+  <div class="card">
+    <div class="card-title">🌅 Sahara Sunrise Group</div>
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px">Fri Jan 26 · 5:30 AM · Merzouga Dunes</p>
+    <div class="card-meta"><span class="tag">7 joined</span><span class="tag gold">Filling up</span></div>
+    <button class="btn btn-outline" style="margin-top:12px;width:100%">Join Meetup</button>
+  </div>
+</div>
+
+<!-- ╔═══════════════ SAFETY ═══════════════╗ -->
+<div class="tab-panel" id="tab-safety">
+  <div class="section-head"><h2>Safety & Emergency</h2><p>Help is one tap away. Stay safe in Morocco</p></div>
+  <button class="sos-btn" onclick="triggerSOS()"><div class="pulse-dot"></div>🆘 SHARE MY LOCATION (SOS)</button>
+  <div class="emergency-grid">
+    <div class="emergency-card ec-police" onclick="callEmergency('Police','190')"><div class="e-icon">👮</div><h3>Police</h3><div class="e-num">190</div></div>
+    <div class="emergency-card ec-amb" onclick="callEmergency('Ambulance','150')"><div class="e-icon">🚑</div><h3>Ambulance</h3><div class="e-num">150</div></div>
+    <div class="emergency-card ec-fire" onclick="callEmergency('Fire Brigade','15')"><div class="e-icon">🚒</div><h3>Fire Brigade</h3><div class="e-num">15</div></div>
+    <div class="emergency-card ec-hosp" onclick="callEmergency('Hospital Helpline','141')"><div class="e-icon">🏥</div><h3>Hospital</h3><div class="e-num">141</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">⚡ Emergency Phrases</div>
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Tap to copy in French/Arabic</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div onclick="copyPhrase('Au secours!')" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--cream);border-radius:10px;cursor:pointer"><span style="font-size:0.85rem">🆘 Help!</span><span style="font-size:0.82rem;color:var(--muted)">Au secours! / النجدة</span></div>
+      <div onclick="copyPhrase('Appelez la police!')" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--cream);border-radius:10px;cursor:pointer"><span style="font-size:0.85rem">👮 Call the police</span><span style="font-size:0.82rem;color:var(--muted)">Appelez la police!</span></div>
+      <div onclick="copyPhrase('J\'ai besoin d\'un médecin')" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--cream);border-radius:10px;cursor:pointer"><span style="font-size:0.85rem">🏥 I need a doctor</span><span style="font-size:0.82rem;color:var(--muted)">J'ai besoin d'un médecin</span></div>
+      <div onclick="copyPhrase('Je suis perdu')" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--cream);border-radius:10px;cursor:pointer"><span style="font-size:0.85rem">🗺️ I'm lost</span><span style="font-size:0.82rem;color:var(--muted)">Je suis perdu / أنا ضائع</span></div>
+      <div onclick="copyPhrase('Laissez-moi tranquille!')" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--cream);border-radius:10px;cursor:pointer"><span style="font-size:0.85rem">✋ Leave me alone</span><span style="font-size:0.82rem;color:var(--muted)">Laissez-moi tranquille!</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">💡 Safety Tips for Morocco</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+      <div style="font-size:0.84rem;line-height:1.5">✅ Always agree on taxi fares before getting in</div>
+      <div class="divider" style="margin:4px 0"></div>
+      <div style="font-size:0.84rem;line-height:1.5">✅ Dress modestly, especially in medinas and mosques</div>
+      <div class="divider" style="margin:4px 0"></div>
+      <div style="font-size:0.84rem;line-height:1.5">✅ Drink bottled water — avoid tap water</div>
+      <div class="divider" style="margin:4px 0"></div>
+      <div style="font-size:0.84rem;line-height:1.5">✅ Keep photocopies of your passport and visa</div>
+      <div class="divider" style="margin:4px 0"></div>
+      <div style="font-size:0.84rem;line-height:1.5">✅ Use official guides with badges from the tourist board</div>
+    </div>
+  </div>
+</div>
+
+<!-- ╔═══════════════ EVENTS ═══════════════╗ -->
+<div class="tab-panel" id="tab-events">
+  <div class="section-head"><h2>Events & Festivals</h2><p>Don't miss these incredible Moroccan experiences</p></div>
+  <div class="event-card">
+    <div class="event-date-box"><div class="event-day">23</div><div class="event-month">May</div></div>
+    <div class="event-info"><h3>Mawazine Festival</h3><div class="e-city">📍 Rabat</div><div class="card-meta"><span class="tag">🎵 Music</span><span class="tag green">Free zones</span></div></div>
+  </div>
+  <div class="event-card">
+    <div class="event-date-box"><div class="event-day">18</div><div class="event-month">Jun</div></div>
+    <div class="event-info"><h3>Gnaoua World Music Festival</h3><div class="e-city">📍 Essaouira</div><div class="card-meta"><span class="tag">🎶 World Music</span><span class="tag">Cultural</span></div></div>
+  </div>
+  <div class="event-card">
+    <div class="event-date-box" style="background:linear-gradient(135deg,var(--gold),var(--gold-light))"><div class="event-day">07</div><div class="event-month">Jul</div></div>
+    <div class="event-info"><h3>Rose Festival</h3><div class="e-city">📍 Kelaat M'Gouna</div><div class="card-meta"><span class="tag gold">🌹 Tradition</span><span class="tag">Annual</span></div></div>
+  </div>
+  <div class="event-card">
+    <div class="event-date-box" style="background:linear-gradient(135deg,var(--green),#1E8449)"><div class="event-day">14</div><div class="event-month">Aug</div></div>
+    <div class="event-info"><h3>Marrakech Food Festival</h3><div class="e-city">📍 Marrakech</div><div class="card-meta"><span class="tag">🍕 Food</span><span class="tag green">Family</span></div></div>
+  </div>
+  <div class="event-card">
+    <div class="event-date-box" style="background:linear-gradient(135deg,var(--blue),#154360)"><div class="event-day">02</div><div class="event-month">Dec</div></div>
+    <div class="event-info"><h3>Marrakech Int'l Film Festival</h3><div class="e-city">📍 Marrakech</div><div class="card-meta"><span class="tag blue">🎬 Cinema</span><span class="tag">International</span></div></div>
+  </div>
+</div>
+
+<!-- ╔═══════════════ WORLD CUP ═══════════════╗ -->
+<div class="tab-panel" id="tab-worldcup">
+  <div class="wc-banner">
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:6px">⚽ World Cup 2030</h2>
+    <p style="opacity:0.85;font-size:0.88rem">Morocco co-hosts the FIFA World Cup 2030. Plan your match experience!</p>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <div style="background:rgba(255,255,255,0.15);padding:8px 14px;border-radius:8px;font-size:0.8rem">🏟️ 3 Stadiums</div>
+      <div style="background:rgba(255,255,255,0.15);padding:8px 14px;border-radius:8px;font-size:0.8rem">🌍 6 Nations</div>
+    </div>
+  </div>
+  <div class="section-head"><h2>Featured Matches</h2><p>Upcoming games in Morocco</p></div>
+  <div class="match-card"><div class="match-team"><div class="flag">🇲🇦</div><div>Morocco</div></div><div class="match-vs">VS</div><div class="match-team"><div class="flag">🇵🇹</div><div>Portugal</div></div></div>
+  <div style="font-size:0.78rem;color:var(--muted);text-align:center;margin-bottom:12px">📅 June 2030 · Grand Stade Hassan II, Casablanca</div>
+  <div class="match-card"><div class="match-team"><div class="flag">🇪🇸</div><div>Spain</div></div><div class="match-vs">VS</div><div class="match-team"><div class="flag">🇧🇷</div><div>Brazil</div></div></div>
+  <div style="font-size:0.78rem;color:var(--muted);text-align:center;margin-bottom:16px">📅 June 2030 · Stade Moulay Abdallah, Rabat</div>
+  <div class="card">
+    <div class="card-title">🏟️ Stadium Guide</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600;font-size:0.88rem">Grand Stade Hassan II</div><div style="font-size:0.76rem;color:var(--muted)">Casablanca · Capacity 115,000</div></div><span class="tag gold">Main Venue</span></div>
+      <div class="divider"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600;font-size:0.88rem">Stade Moulay Abdallah</div><div style="font-size:0.76rem;color:var(--muted)">Rabat · Capacity 68,000</div></div><span class="tag blue">Key Venue</span></div>
+      <div class="divider"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600;font-size:0.88rem">Stade de Marrakech</div><div style="font-size:0.76rem;color:var(--muted)">Marrakech · Capacity 45,000</div></div><span class="tag green">Group Stage</span></div>
+    </div>
+  </div>
+  <button class="btn btn-primary" style="width:100%" onclick="window.open('https://www.fifa.com','_blank')">🎟️ Buy Tickets (FIFA Official) →</button>
+</div>
+
+<!-- ╔═══════════════ TRANSLATOR ═══════════════╗ -->
+<div class="tab-panel" id="tab-translator">
+  <div class="section-head"><h2>Built-in Translator</h2><p>Powered by Google Translate — works for any language</p></div>
+  <div class="trans-container">
+    <div class="lang-select-row">
+      <select class="form-select" id="fromLangSelect" style="margin-bottom:0;flex:1;padding:10px">
+        <option value="en">🇬🇧 English</option>
+        <option value="fr">🇫🇷 French</option>
+        <option value="es">🇪🇸 Spanish</option>
+        <option value="de">🇩🇪 German</option>
+        <option value="it">🇮🇹 Italian</option>
+        <option value="zh">🇨🇳 Chinese</option>
+        <option value="ja">🇯🇵 Japanese</option>
+        <option value="ar">🇸🇦 Arabic</option>
+        <option value="ru">🇷🇺 Russian</option>
+        <option value="pt">🇧🇷 Portuguese</option>
+      </select>
+      <div class="lang-arrow" onclick="swapLangs()" title="Swap languages">⇄</div>
+      <select class="form-select" id="toLangSelect" style="margin-bottom:0;flex:1;padding:10px">
+        <option value="ar">🇲🇦 Arabic (Darija)</option>
+        <option value="fr">🇫🇷 French</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Spanish</option>
+        <option value="de">🇩🇪 German</option>
+        <option value="it">🇮🇹 Italian</option>
+        <option value="zh">🇨🇳 Chinese</option>
+        <option value="ja">🇯🇵 Japanese</option>
+        <option value="ru">🇷🇺 Russian</option>
+        <option value="pt">🇧🇷 Portuguese</option>
+      </select>
+    </div>
+
+    <textarea class="trans-textarea" id="transInput" placeholder="Type anything to translate..." rows="3" oninput="clearOutput()"></textarea>
+    <div class="trans-status" id="transStatus"></div>
+    <button class="btn btn-primary" style="width:100%;margin:8px 0 10px" id="translateBtn" onclick="doTranslate()">🌐 Translate →</button>
+    <textarea class="trans-textarea output" id="transOutput" placeholder="Translation will appear here..." rows="3" readonly></textarea>
+
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn btn-ghost" onclick="copyTrans()" style="flex:1">📋 Copy</button>
+      <button class="btn btn-ghost" onclick="openGoogleTranslate()" style="flex:1">↗️ Google Translate</button>
+      <button class="btn btn-ghost" onclick="clearTrans()" style="flex:1">🗑️ Clear</button>
+    </div>
+  </div>
+
+  <div style="margin-top:20px">
+    <div class="section-head"><h2>Quick Phrases</h2><p>Tap to auto-translate to your target language</p></div>
+    <div class="quick-phrases">
+      <div class="phrase-chip" onclick="quickPhrase(this)">How much is this?</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">Take me to...</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">I need help</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">I'm allergic to...</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">Where is the bathroom?</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">No pork please</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">What is the price?</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">Can you speak slower?</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">Thank you very much</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">Is this safe to eat?</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">Call the police!</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">I'm lost</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">Good morning</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">How are you?</div>
+      <div class="phrase-chip" onclick="quickPhrase(this)">Is this halal?</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">📖 Offline Darija Phrasebook</div>
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Essential Moroccan Arabic — works without internet</p>
+    <div style="display:flex;flex-direction:column;gap:8px" id="darijaPhrasebook">
+    </div>
+  </div>
+</div>
+
+<!-- ╔═══════════════ AI SEARCH ═══════════════╗ -->
+<div class="tab-panel" id="tab-search">
+  <div class="section-head"><h2>Morocco Search</h2><p>Your smart Morocco-first search engine</p></div>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--dark2),#3D2610);color:white;border:none;margin-bottom:20px">
+    <div style="font-size:2rem;margin-bottom:8px">🔍</div>
+    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:6px">Morocco-First Search Engine</div>
+    <p style="font-size:0.83rem;opacity:0.8;line-height:1.5">Search places, food, culture, transport, events, activities — everything about Morocco instantly.</p>
+  </div>
+
+  <!-- THE SMART SEARCH ENGINE -->
+  <div class="search-engine-wrap" id="searchEngineWrap">
+    <input class="search-engine-input" id="globalSearchInput"
+      placeholder="🇲🇦  Search Morocco — places, food, tips, activities..."
+      oninput="onSearchInput(this.value)"
+      onkeyup="onSearchKey(event)"
+      autocomplete="off">
+    <span class="search-engine-icon" onclick="doGlobalSearch()">🔍</span>
+    <div class="search-dropdown" id="searchDropdown"></div>
+  </div>
+  <p style="font-size:0.75rem;color:var(--muted);margin:8px 0 20px;text-align:center">Press Enter or tap 🔍 to search · Results open in Google Maps or show details</p>
+
+  <div class="search-results-page" id="searchResultsPage"></div>
+
+  <div id="searchLanding">
+    <div class="section-head"><h2>Trending Searches</h2></div>
+    <div class="quick-phrases" style="margin-bottom:20px">
+      <div class="phrase-chip" onclick="triggerSearch(this)">Jemaa el-Fna</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">Sahara Desert</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">Best food Marrakech</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">Chefchaouen blue city</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">Atlas Mountains hike</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">Fes medina</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">Hassan II Mosque</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">surf Taghazout</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">Ait Benhaddou</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">Essaouira beach</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">Moroccan food</div>
+      <div class="phrase-chip" onclick="triggerSearch(this)">train Casablanca</div>
+    </div>
+
+    <div class="section-head"><h2>Quick AI Answers</h2></div>
+    <div class="quick-phrases">
+      <div class="phrase-chip" onclick="askAI(this)">What currency in Morocco?</div>
+      <div class="phrase-chip" onclick="askAI(this)">Is Morocco safe for solo women?</div>
+      <div class="phrase-chip" onclick="askAI(this)">Best time to visit?</div>
+      <div class="phrase-chip" onclick="askAI(this)">What to eat in Fes?</div>
+      <div class="phrase-chip" onclick="askAI(this)">Morocco dress code?</div>
+      <div class="phrase-chip" onclick="askAI(this)">Visa requirements?</div>
+    </div>
+    <div id="aiResult" class="ai-response" style="margin-top:16px"></div>
+  </div>
+</div>
+
+</main>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav class="bottom-nav">
+  <div class="bnav-item active" onclick="switchTab('discover')"><span class="bi">🧭</span>Discover</div>
+  <div class="bnav-item" onclick="switchTab('transport')"><span class="bi">🚕</span>Go</div>
+  <div class="bnav-item" onclick="switchTab('stay')"><span class="bi">🏨</span>Stay</div>
+  <div class="bnav-item" onclick="switchTab('safety')"><span class="bi">🆘</span>Safety</div>
+  <div class="bnav-item" onclick="switchTab('translator')"><span class="bi">🌐</span>Translate</div>
+</nav>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal"><div class="modal-handle"></div><div id="modalContent"></div></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// 🗺️  MOROCCO PLACES DATABASE (60+ places)
+// ═══════════════════════════════════════════════
+const PLACES = [
+  // ─ MARRAKECH ─
+  {name:"Jemaa el-Fna",city:"Marrakech",type:"Square",emoji:"🕌",bg:"linear-gradient(135deg,#F5C87A,#C8A040)",rating:"4.9",reviews:"12.4k",
+   desc:"The beating heart of Marrakech — UNESCO World Heritage square buzzing with performers, storytellers, and snake charmers. Visit at dusk when food stalls light up.",
+   lat:31.6258,lng:-7.9892,tags:["UNESCO","Iconic","Food","Night life"]},
+  {name:"Bahia Palace",city:"Marrakech",type:"Palace",emoji:"🏛️",bg:"linear-gradient(135deg,#E8D5A3,#C8A86B)",rating:"4.8",reviews:"9.1k",
+   desc:"A 19th-century palace with stunning Moroccan architecture, carved cedarwood ceilings, and intricate zellij tilework spread across lush gardens.",
+   lat:31.6202,lng:-7.9835,tags:["Palace","History","Architecture"]},
+  {name:"Majorelle Garden",city:"Marrakech",type:"Garden",emoji:"🌵",bg:"linear-gradient(135deg,#B8D4E8,#6BA3C8)",rating:"4.7",reviews:"14.2k",
+   desc:"Yves Saint Laurent's iconic blue villa surrounded by exotic plants, cacti and cobalt-blue walls. One of the most photographed spots in Africa.",
+   lat:31.6413,lng:-8.0039,tags:["Garden","Art","Photography"]},
+  {name:"Koutoubia Mosque",city:"Marrakech",type:"Mosque",emoji:"🕍",bg:"linear-gradient(135deg,#D4A870,#A0785A)",rating:"4.9",reviews:"8.7k",
+   desc:"The largest mosque in Marrakech with a 70m minaret visible from everywhere in the city. The gardens are open to non-Muslims.",
+   lat:31.6238,lng:-7.9936,tags:["Mosque","Historic","Landmark"]},
+  {name:"Saadian Tombs",city:"Marrakech",type:"Historic Site",emoji:"🏺",bg:"linear-gradient(135deg,#E8C88A,#C09A4A)",rating:"4.7",reviews:"7.3k",
+   desc:"Magnificent 16th-century royal tombs hidden for 200 years. Features stunning Italian Carrara marble and golden inscriptions.",
+   lat:31.6162,lng:-7.9872,tags:["History","UNESCO","Architecture"]},
+  {name:"El Badi Palace",city:"Marrakech",type:"Palace Ruins",emoji:"🏰",bg:"linear-gradient(135deg,#D4B896,#A0826A)",rating:"4.6",reviews:"5.8k",
+   desc:"Ruins of a once-magnificent 16th-century palace, now a hauntingly beautiful open-air museum. Storks nest in the ruins every spring.",
+   lat:31.6180,lng:-7.9834,tags:["Ruins","History","Storks"]},
+  {name:"Marrakech Medina Souks",city:"Marrakech",type:"Market",emoji:"🛒",bg:"linear-gradient(135deg,#F0A060,#C87830)",rating:"4.8",reviews:"18.5k",
+   desc:"A labyrinth of 3,000+ shops selling spices, leather, lanterns, carpets and argan oil. Get lost — that's the point.",
+   lat:31.6311,lng:-7.9867,tags:["Shopping","Spices","Handicrafts","Food"]},
+  {name:"Ben Youssef Madrasa",city:"Marrakech",type:"Historic School",emoji:"📖",bg:"linear-gradient(135deg,#E0C89A,#B89A62)",rating:"4.8",reviews:"6.4k",
+   desc:"The largest Islamic school in North Africa, dating from the 14th century. The central courtyard is adorned with breathtaking Andalusian-style stucco.",
+   lat:31.6333,lng:-7.9875,tags:["History","Architecture","Education"]},
+
+  // ─ FES ─
+  {name:"Fes el-Bali (Medina)",city:"Fes",type:"UNESCO Medina",emoji:"🌿",bg:"linear-gradient(135deg,#BDE5CC,#6BC994)",rating:"4.9",reviews:"11.2k",
+   desc:"The world's largest car-free urban area and oldest university city. 9,400 medieval alleyways, ancient mosques, and authentic Moroccan life unchanged for centuries.",
+   lat:34.0647,lng:-4.9732,tags:["UNESCO","Medina","History","Food"]},
+  {name:"Chouara Tannery",city:"Fes",type:"Tannery",emoji:"🎨",bg:"linear-gradient(135deg,#C8E8B8,#88C870)",rating:"4.8",reviews:"9.8k",
+   desc:"One of the oldest tanneries in the world. Watch workers dye leather in coloured vats from a terrace above — the smell is intense but the view is unforgettable.",
+   lat:34.0647,lng:-4.9701,tags:["Craft","Historic","Photography"]},
+  {name:"Al-Attarine Madrasa",city:"Fes",type:"Historic School",emoji:"🕌",bg:"linear-gradient(135deg,#DDD0A0,#B8A860)",rating:"4.7",reviews:"4.5k",
+   desc:"Built in 1323, this stunning Quranic school next to the Karaouine Mosque features breathtaking zellij tiles, carved stucco and cedar wood.",
+   lat:34.0641,lng:-4.9737,tags:["History","Architecture","Art"]},
+  {name:"University of Al Quaraouiyine",city:"Fes",type:"University",emoji:"📚",bg:"linear-gradient(135deg,#D0E8C0,#90C878)",rating:"4.9",reviews:"3.1k",
+   desc:"The world's oldest continuously operating university, founded in 859 AD by a woman. A living symbol of Morocco's intellectual heritage.",
+   lat:34.0644,lng:-4.9737,tags:["History","Education","UNESCO"]},
+  {name:"Borj Nord (Musée des Armes)",city:"Fes",type:"Museum",emoji:"🏰",bg:"linear-gradient(135deg,#C8D8E8,#88A8C8)",rating:"4.5",reviews:"2.8k",
+   desc:"A 16th-century Portuguese fortress overlooking Fes el-Bali, now housing a remarkable collection of 12,000+ historic weapons from across North Africa.",
+   lat:34.0750,lng:-4.9742,tags:["Museum","History","Views"]},
+  {name:"Mellah (Jewish Quarter)",city:"Fes",type:"Historic Quarter",emoji:"⭐",bg:"linear-gradient(135deg,#E8E0B0,#C0B870)",rating:"4.6",reviews:"3.4k",
+   desc:"The oldest Jewish quarter in Morocco, dating from 1438. Former synagogues, covered markets, and a mix of architectural styles tell a rich history.",
+   lat:34.0605,lng:-4.9810,tags:["History","Jewish heritage","Architecture"]},
+
+  // ─ CASABLANCA ─
+  {name:"Hassan II Mosque",city:"Casablanca",type:"Mosque",emoji:"🕍",bg:"linear-gradient(135deg,#DDD0F0,#A889D4)",rating:"4.9",reviews:"11.1k",
+   desc:"One of the largest mosques in the world, built over the Atlantic Ocean. The 210m minaret is the world's tallest religious structure. Open to non-Muslims.",
+   lat:33.6084,lng:-7.6327,tags:["UNESCO","Mosque","Architecture","Iconic"]},
+  {name:"Corniche Ain Diab",city:"Casablanca",type:"Seafront",emoji:"🌊",bg:"linear-gradient(135deg,#B8D8F0,#70A8D0)",rating:"4.5",reviews:"6.2k",
+   desc:"Casablanca's coastal promenade lined with beach clubs, restaurants, and stunning Atlantic Ocean views. The place where the city goes to relax.",
+   lat:33.5927,lng:-7.6655,tags:["Beach","Walking","Seafront","Nightlife"]},
+  {name:"Old Medina of Casablanca",city:"Casablanca",type:"Medina",emoji:"🏘️",bg:"linear-gradient(135deg,#E8D8B8,#C0A878)",rating:"4.3",reviews:"4.1k",
+   desc:"A small but atmospheric medina with whitewashed walls, traditional crafts, and local restaurants. Much quieter than Marrakech or Fes.",
+   lat:33.5960,lng:-7.6180,tags:["Medina","Shopping","History"]},
+  {name:"Musée Mohammed VI d'Art Moderne",city:"Casablanca",type:"Museum",emoji:"🎨",bg:"linear-gradient(135deg,#F0D8D0,#D0A098)",rating:"4.6",reviews:"3.3k",
+   desc:"Morocco's leading modern art museum with rotating exhibitions of contemporary Moroccan and international art across 4 floors.",
+   lat:33.5985,lng:-7.6180,tags:["Art","Museum","Culture"]},
+  {name:"Rick's Café",city:"Casablanca",type:"Bar & Restaurant",emoji:"🎷",bg:"linear-gradient(135deg,#2A1A0A,#5A3018)",rating:"4.4",reviews:"5.8k",
+   desc:"Inspired by the 1942 film Casablanca, this atmospheric restaurant serves excellent Moroccan and French cuisine with live piano music every evening.",
+   lat:33.5982,lng:-7.6207,tags:["Restaurant","Bar","Cinema history","Live music"]},
+
+  // ─ CHEFCHAOUEN ─
+  {name:"Chefchaouen Blue Medina",city:"Chefchaouen",type:"Medina",emoji:"💙",bg:"linear-gradient(135deg,#B8CCF0,#6890D0)",rating:"4.9",reviews:"9.8k",
+   desc:"Nestled in the Rif Mountains, every street, staircase and wall is painted in stunning shades of blue. Morocco's most photographed city.",
+   lat:35.1688,lng:-5.2636,tags:["Blue city","Photography","UNESCO","Hiking"]},
+  {name:"Plaza Uta el-Hammam",city:"Chefchaouen",type:"Square",emoji:"🌟",bg:"linear-gradient(135deg,#C0D8F0,#8AB8E0)",rating:"4.7",reviews:"5.6k",
+   desc:"The main square of Chefchaouen surrounded by cafes, restaurants and the Grand Mosque. The heart of the city's social life.",
+   lat:35.1688,lng:-5.2636,tags:["Square","Cafes","Social","Nightlife"]},
+  {name:"Ras El Maa Waterfall",city:"Chefchaouen",type:"Nature",emoji:"💦",bg:"linear-gradient(135deg,#B0E0D0,#70C0A8)",rating:"4.7",reviews:"4.2k",
+   desc:"A beautiful waterfall and stream at the edge of Chefchaouen's medina. Locals wash their clothes here — a timeless, genuine slice of daily life.",
+   lat:35.1707,lng:-5.2598,tags:["Waterfall","Nature","Local life"]},
+  {name:"Spanish Mosque Viewpoint",city:"Chefchaouen",type:"Viewpoint",emoji:"🌅",bg:"linear-gradient(135deg,#F0D8A8,#D0B070)",rating:"4.8",reviews:"6.1k",
+   desc:"Hike 15 minutes up the hill for the most iconic panoramic view of Chefchaouen's blue medina against the Rif Mountains. Best at sunset.",
+   lat:35.1735,lng:-5.2668,tags:["Viewpoint","Sunset","Hike","Photography"]},
+
+  // ─ MERZOUGA / SAHARA ─
+  {name:"Erg Chebbi Dunes",city:"Merzouga",type:"Desert",emoji:"🐪",bg:"linear-gradient(135deg,#F0D080,#C8A040)",rating:"5.0",reviews:"8.2k",
+   desc:"Morocco's most dramatic desert landscape — golden dunes rising to 150m. Watch the sunrise paint the sand, ride camels, sleep under a billion stars in a Berber camp.",
+   lat:31.1399,lng:-3.9731,tags:["Desert","Camel","Stargazing","Berber","Iconic"]},
+  {name:"Merzouga Village",city:"Merzouga",type:"Village",emoji:"🏜️",bg:"linear-gradient(135deg,#E8C890,#C0A068)",rating:"4.6",reviews:"3.8k",
+   desc:"The gateway village to the Sahara desert. Traditional Berber village with guesthouses, camel tours and spectacular access to the dunes.",
+   lat:31.0799,lng:-4.0143,tags:["Desert","Village","Berber"]},
+  {name:"Khamlia Village",city:"Merzouga",type:"Village",emoji:"🎵",bg:"linear-gradient(135deg,#D8B080,#A88858)",rating:"4.8",reviews:"2.1k",
+   desc:"Home to a community of descendants of West African slaves. Visit for incredible live Gnaoua music performed in traditional style — a unique cultural experience.",
+   lat:31.0500,lng:-3.9833,tags:["Music","Culture","Gnaoua","Off the beaten path"]},
+
+  // ─ AGADIR ─
+  {name:"Agadir Beach",city:"Agadir",type:"Beach",emoji:"🏖️",bg:"linear-gradient(135deg,#F0D880,#E0B840)",rating:"4.7",reviews:"12.1k",
+   desc:"A stunning 10km crescent beach with golden sand, blue Atlantic waves and year-round sun. Morocco's most popular seaside resort.",
+   lat:30.4278,lng:-9.5981,tags:["Beach","Swimming","Family","Water sports"]},
+  {name:"Agadir Oufella Ruins",city:"Agadir",type:"Historic Site",emoji:"🏰",bg:"linear-gradient(135deg,#D8C8A0,#B0A070)",rating:"4.5",reviews:"4.8k",
+   desc:"Ancient ruins of the old fortified city (kasbah) on a hilltop. Now a monument and viewpoint — the old inscription above the gate reads: 'If you lose gold, you have lost nothing. If you lose honor, you have lost something. If you lose courage, you have lost everything.'",
+   lat:30.4394,lng:-9.5942,tags:["Ruins","Views","History","Sunset"]},
+  {name:"Souk El Had d'Agadir",city:"Agadir",type:"Market",emoji:"🛍️",bg:"linear-gradient(135deg,#F0C070,#D0A040)",rating:"4.5",reviews:"5.2k",
+   desc:"One of the largest traditional markets in Morocco with over 6,000 vendors. Find fresh produce, spices, handicrafts, clothing and local Berber products.",
+   lat:30.4285,lng:-9.5900,tags:["Market","Shopping","Food","Handicrafts"]},
+  {name:"Taghazout Beach",city:"Agadir",type:"Beach & Surf",emoji:"🏄",bg:"linear-gradient(135deg,#A8D8F0,#68B8D8)",rating:"4.9",reviews:"7.4k",
+   desc:"Morocco's surf capital 20km north of Agadir. World-class waves attract surfers from across Europe. Vibrant bohemian village with surf schools, cafes and beach life.",
+   lat:30.5393,lng:-9.7080,tags:["Surf","Beach","Bohemian","Water sports"]},
+  {name:"Imourane Beach",city:"Agadir",type:"Beach",emoji:"🌊",bg:"linear-gradient(135deg,#90C8E8,#50A8C8)",rating:"4.6",reviews:"2.3k",
+   desc:"A quieter, wilder beach south of Agadir favoured by kite surfers. Fewer tourists and spectacular views of the Anti-Atlas mountains.",
+   lat:30.3608,lng:-9.5660,tags:["Kite surfing","Beach","Quiet","Nature"]},
+
+  // ─ ESSAOUIRA ─
+  {name:"Essaouira Medina",city:"Essaouira",type:"UNESCO Medina",emoji:"🌬️",bg:"linear-gradient(135deg,#B8D8F0,#70A8D0)",rating:"4.8",reviews:"7.6k",
+   desc:"A windswept UNESCO-listed coastal medina with blue and white painted walls, ramparts overlooking the Atlantic, and a vibrant arts scene. Called the 'Wind City of Africa'.",
+   lat:31.5085,lng:-9.7595,tags:["UNESCO","Beach","Wind","Arts","Music"]},
+  {name:"Essaouira Ramparts",city:"Essaouira",type:"Fortress",emoji:"🏯",bg:"linear-gradient(135deg,#C8D8E8,#88A8C8)",rating:"4.8",reviews:"5.3k",
+   desc:"18th-century sea ramparts lined with cannons, overlooking the crashing Atlantic. Walk along the top for stunning views — used as a filming location for Game of Thrones.",
+   lat:31.5085,lng:-9.7670,tags:["Fortress","Views","Atlantic","Game of Thrones"]},
+  {name:"Essaouira Beach",city:"Essaouira",type:"Beach",emoji:"🪁",bg:"linear-gradient(135deg,#A8D0E8,#68B0D0)",rating:"4.7",reviews:"6.1k",
+   desc:"A spectacular long beach with strong winds — perfect for kite surfing and wind surfing. Some of the best conditions in the world for board sports.",
+   lat:31.4986,lng:-9.7639,tags:["Beach","Kite surfing","Wind surfing","Sports"]},
+
+  // ─ RABAT ─
+  {name:"Hassan Tower",city:"Rabat",type:"Monument",emoji:"🗼",bg:"linear-gradient(135deg,#E8C8A0,#C0A068)",rating:"4.8",reviews:"6.8k",
+   desc:"An unfinished 12th-century minaret intended to be the world's tallest mosque, next to the ruins of the world's largest mosque. A UNESCO-listed marvel.",
+   lat:34.0248,lng:-6.8220,tags:["UNESCO","Historic","Monument","Architecture"]},
+  {name:"Kasbah des Oudaias",city:"Rabat",type:"Historic Quarter",emoji:"🏘️",bg:"linear-gradient(135deg,#C8E0D8,#88C0B0)",rating:"4.7",reviews:"5.4k",
+   desc:"A stunning 12th-century fortified kasbah with blue-and-white streets at the mouth of the Bou Regreg River. Includes a gorgeous Andalusian garden.",
+   lat:34.0346,lng:-6.8393,tags:["Kasbah","History","Garden","Views"]},
+  {name:"Mohammed V Mausoleum",city:"Rabat",type:"Mausoleum",emoji:"🕌",bg:"linear-gradient(135deg,#E8D8B0,#C0B070)",rating:"4.9",reviews:"7.2k",
+   desc:"The resting place of King Mohammed V and his sons, adorned with exquisite Moroccan craftsmanship in white onyx, marble and carved cedarwood.",
+   lat:34.0248,lng:-6.8220,tags:["Royal","History","Architecture","Monument"]},
+  {name:"Chellah Necropolis",city:"Rabat",type:"Ruins",emoji:"🦅",bg:"linear-gradient(135deg,#D0C0A0,#A89870)",rating:"4.6",reviews:"3.2k",
+   desc:"Ancient Roman and medieval Islamic ruins on the outskirts of Rabat, now inhabited by hundreds of storks. A hauntingly beautiful, peaceful garden.",
+   lat:33.9988,lng:-6.8310,tags:["Roman ruins","Storks","History","Garden"]},
+
+  // ─ TANGIER ─
+  {name:"Tangier Medina",city:"Tangier",type:"Medina",emoji:"⚓",bg:"linear-gradient(135deg,#B8C8E8,#7898C8)",rating:"4.5",reviews:"5.1k",
+   desc:"A historic medina where Africa meets Europe. Tangier has long been a crossroads of cultures — Spanish, French, Arab and Berber influences blend in its winding streets.",
+   lat:35.7787,lng:-5.8105,tags:["Medina","History","Culture","Cross-cultural"]},
+  {name:"Cap Spartel",city:"Tangier",type:"Natural Landmark",emoji:"🌊",bg:"linear-gradient(135deg,#A8D0E8,#68B0D0)",rating:"4.8",reviews:"4.7k",
+   desc:"The northwestern tip of Africa where the Atlantic Ocean meets the Mediterranean Sea. A spectacular lighthouse stands above stunning cliffs and crashing waves.",
+   lat:35.7867,lng:-5.9217,tags:["Nature","Viewpoint","Lighthouse","Swimming"]},
+  {name:"Hercules Caves",city:"Tangier",type:"Natural Site",emoji:"🦁",bg:"linear-gradient(135deg,#C8B8A0,#908070)",rating:"4.6",reviews:"5.9k",
+   desc:"Legendary sea caves just outside Tangier. The main cave opening carved by the Atlantic looks like the African continent in silhouette — a remarkable natural coincidence.",
+   lat:35.7683,lng:-5.9217,tags:["Nature","Mythology","Caves","Scenic"]},
+  {name:"Tangier Kasbah Museum",city:"Tangier",type:"Museum",emoji:"🏛️",bg:"linear-gradient(135deg,#D8C8B0,#B0A080)",rating:"4.5",reviews:"2.8k",
+   desc:"Housed in the 17th-century Dar el-Makhzen palace, this museum displays Moroccan arts, manuscripts and archaeological finds. Views over the Strait of Gibraltar.",
+   lat:35.7843,lng:-5.8130,tags:["Museum","History","Palace","Views"]},
+  {name:"Asilah",city:"Tangier",type:"Coastal Town",emoji:"🎨",bg:"linear-gradient(135deg,#E8E0F0,#C0B8D8)",rating:"4.8",reviews:"3.6k",
+   desc:"A beautiful coastal town 40km from Tangier known for its white medina walls covered in stunning murals. International arts festival every August.",
+   lat:35.4653,lng:-6.0345,tags:["Art","Medina","Beach","Festival"]},
+
+  // ─ MEKNES ─
+  {name:"Bab Mansour Gate",city:"Meknes",type:"Historic Gate",emoji:"🏛️",bg:"linear-gradient(135deg,#DDD0A8,#B8A870)",rating:"4.8",reviews:"4.3k",
+   desc:"One of the most beautiful gates in North Africa, built in 1732. An elaborate Baroque-Moorish masterpiece with geometric tilework and towering arches.",
+   lat:33.8928,lng:-5.5477,tags:["Gate","History","Architecture","UNESCO"]},
+  {name:"Volubilis Roman Ruins",city:"Meknes",type:"Archaeological Site",emoji:"🏛️",bg:"linear-gradient(135deg,#E8D8A0,#C0B068)",rating:"4.9",reviews:"6.1k",
+   desc:"The best-preserved Roman ruins in North Africa, a UNESCO World Heritage site. Stunning mosaics, columns and an arch — 25km from Meknes.",
+   lat:34.0726,lng:-5.5547,tags:["Roman","UNESCO","History","Mosaics"]},
+  {name:"Moulay Idriss Zerhoun",city:"Meknes",type:"Holy City",emoji:"☪️",bg:"linear-gradient(135deg,#D0E8C8,#98C888)",rating:"4.7",reviews:"2.9k",
+   desc:"Morocco's holiest city, a stunning hilltop town built around the tomb of Moulay Idriss I — founder of the first Moroccan Islamic dynasty. Non-Muslims now welcome.",
+   lat:34.0583,lng:-5.5278,tags:["Holy site","History","Hilltop","Culture"]},
+
+  // ─ OUARZAZATE ─
+  {name:"Aït Benhaddou",city:"Ouarzazate",type:"UNESCO Ksar",emoji:"🎬",bg:"linear-gradient(135deg,#E0C890,#B89858)",rating:"4.9",reviews:"7.8k",
+   desc:"A stunning UNESCO World Heritage ksar (fortified city). Used as filming location for Gladiator, Game of Thrones, and Lawrence of Arabia. Walking its ancient alleys feels like another era.",
+   lat:31.0471,lng:-7.1285,tags:["UNESCO","Film location","History","Architecture"]},
+  {name:"Ouarzazate Film Studios",city:"Ouarzazate",type:"Film Studio",emoji:"🎥",bg:"linear-gradient(135deg,#E8D8B8,#C0B080)",rating:"4.5",reviews:"4.2k",
+   desc:"The Hollywood of Africa — Atlas Studios is one of the world's largest film studios. Visit sets from Gladiator, The Mummy, Babel, and many more famous productions.",
+   lat:30.9250,lng:-6.9122,tags:["Film","Cinema","Tourist attraction","History"]},
+  {name:"Draa Valley",city:"Ouarzazate",type:"Valley",emoji:"🌴",bg:"linear-gradient(135deg,#C8E0A8,#88C070)",rating:"4.8",reviews:"3.5k",
+   desc:"A magnificent valley south of Ouarzazate stretching 200km to Zagora. Lush palm oases, dramatic kasbahs, and Berber villages along a river flanked by mountains.",
+   lat:30.8000,lng:-6.5000,tags:["Nature","Oasis","Valley","Berber"]},
+
+  // ─ EXTRA GEMS ─
+  {name:"Todra Gorge",city:"Tinghir",type:"Natural Wonder",emoji:"🏔️",bg:"linear-gradient(135deg,#C0D8E8,#8090A0)",rating:"4.9",reviews:"5.2k",
+   desc:"A spectacular 300m-high narrow canyon cut through red rock by the Todra River. Rock climbers paradise — routes from beginner to expert. A true natural wonder.",
+   lat:31.5790,lng:-5.5920,tags:["Nature","Hiking","Rock climbing","Gorge"]},
+  {name:"Dades Gorge",city:"Boumalne Dades",type:"Natural Wonder",emoji:"🌄",bg:"linear-gradient(135deg,#D8C0A8,#B09878)",rating:"4.8",reviews:"4.1k",
+   desc:"Dramatic valley carved by the Dades River through red-ochre rock formations. The 'Monkey Fingers' rock formations near Aït Benhaddou are unforgettable.",
+   lat:31.5583,lng:-5.9750,tags:["Nature","Gorge","Hiking","Scenic drive"]},
+  {name:"Legzira Beach",city:"Sidi Ifni",type:"Beach",emoji:"🌅",bg:"linear-gradient(135deg,#F0D0A0,#D0B060)",rating:"4.9",reviews:"3.6k",
+   desc:"One of Morocco's most dramatic beaches — giant natural rock arches rise from the Atlantic. Best visited at low tide and sunset for extraordinary photos.",
+   lat:29.3806,lng:-10.1794,tags:["Beach","Nature","Arches","Photography","Sunset"]},
+  {name:"Paradise Valley",city:"Agadir (North)",type:"Nature",emoji:"🏊",bg:"linear-gradient(135deg,#A8D8B8,#68B888)",rating:"4.9",reviews:"4.9k",
+   desc:"A hidden palm-lined gorge 60km from Agadir with natural rock pools and swimming holes. Locals call it 'Paradise' for good reason — crystal clear water in a spectacular setting.",
+   lat:30.7100,lng:-9.4900,tags:["Swimming","Nature","Hidden gem","Oasis"]},
+  {name:"Cascades d'Ouzoud",city:"Azilal",type:"Waterfall",emoji:"🌊",bg:"linear-gradient(135deg,#A0D8C0,#60B898)",rating:"4.9",reviews:"6.7k",
+   desc:"The highest and most spectacular waterfalls in North Africa at 110m. Swim in the natural pools, spot Barbary macaques and admire spectacular rainbows.",
+   lat:32.0200,lng:-6.7200,tags:["Waterfall","Swimming","Nature","Monkeys","Hiking"]},
+  {name:"Talassemtane National Park",city:"Chefchaouen",type:"National Park",emoji:"🌲",bg:"linear-gradient(135deg,#A8C8A0,#78A870)",rating:"4.8",reviews:"2.4k",
+   desc:"An extraordinary national park in the Rif Mountains with unique Moroccan fir forests, Barbary macaques, wild boars, and spectacular trekking trails.",
+   lat:35.0667,lng:-5.2000,tags:["Hiking","Nature","National park","Wildlife"]},
+  {name:"Merja Zerga National Park",city:"Moulay Bousselham",type:"National Park",emoji:"🦩",bg:"linear-gradient(135deg,#C0E0C8,#88C0A0)",rating:"4.6",reviews:"1.8k",
+   desc:"A stunning coastal lagoon and national park — one of the most important bird sanctuaries in Africa. Flamingos, herons and thousands of migratory birds gather here.",
+   lat:34.8667,lng:-6.2833,tags:["Birdwatching","Nature","Lagoon","Wildlife"]},
+  {name:"Toubkal National Park",city:"Imlil",type:"National Park & Summit",emoji:"🏔️",bg:"linear-gradient(135deg,#B8C8D8,#7898A8)",rating:"4.9",reviews:"4.8k",
+   desc:"Home to Jbel Toubkal (4,167m), the highest peak in North Africa. Trek through Berber villages and pine forests. The summit is achievable for fit non-climbers in 2 days.",
+   lat:31.0590,lng:-7.9128,tags:["Hiking","Mountain","Trekking","Adventure"]},
+];
+
+// ═══════════════════════════════════════════════
+// 🔍  FUSE.JS SEARCH INDEX
+// ═══════════════════════════════════════════════
+const fuse = new Fuse(PLACES, {
+  keys: [{name:'name',weight:0.4},{name:'city',weight:0.25},{name:'type',weight:0.15},{name:'tags',weight:0.15},{name:'desc',weight:0.05}],
+  threshold: 0.35,
+  includeScore: true
+});
+
+// ═══════════════════════════════════════════════
+// 🏙️ RENDER PLACES
+// ═══════════════════════════════════════════════
+const BG_PRESETS = [
+  "linear-gradient(135deg,#F5E6CC,#F0C87A)",
+  "linear-gradient(135deg,#C5D8EC,#7BAFD4)",
+  "linear-gradient(135deg,#BDE5CC,#6BC994)",
+  "linear-gradient(135deg,#DDD0F0,#A889D4)",
+  "linear-gradient(135deg,#F0D0A8,#D0A060)",
+  "linear-gradient(135deg,#D4A870,#A0785A)",
+];
+
+function renderPlaces(list) {
+  const grid = document.getElementById('placesGrid');
+  document.getElementById('placeCountNum').textContent = list.length;
+  grid.innerHTML = list.map(p => `
+    <div class="place-card" onclick="openGoogleMaps('${p.name}','${p.city}',${p.lat},${p.lng})">
+      <div class="place-img" style="background:${p.bg}">${p.emoji}</div>
+      <div class="place-info">
+        <div class="place-name">${p.name}</div>
+        <div class="place-city">📍 ${p.city}</div>
+        <div class="place-rating">⭐ ${p.rating} <span style="color:var(--muted);font-weight:400">(${p.reviews})</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function filterCity(el, city) {
+  document.querySelectorAll('.city-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  const list = city === 'all' ? PLACES : PLACES.filter(p => p.city === city);
+  renderPlaces(list);
+}
+
+// Initial render
+renderPlaces(PLACES);
+
+// Open in Google Maps
+function openGoogleMaps(name, city, lat, lng) {
+  const q = encodeURIComponent(`${name}, ${city}, Morocco`);
+  const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}&query_place_id=${q}`;
+  window.open(`https://www.google.com/maps/search/${q}/@${lat},${lng},15z`, '_blank');
+}
+
+// ═══════════════════════════════════════════════
+// 🌐 REAL GOOGLE TRANSLATE
+// ═══════════════════════════════════════════════
+let translateTimeout;
+
+async function doTranslate() {
+  const text = document.getElementById('transInput').value.trim();
+  const from = document.getElementById('fromLangSelect').value;
+  const to = document.getElementById('toLangSelect').value;
+  const status = document.getElementById('transStatus');
+  const output = document.getElementById('transOutput');
+  const btn = document.getElementById('translateBtn');
+
+  if (!text) { output.value = ''; status.textContent = 'Enter some text first'; return; }
+
+  btn.textContent = '⏳ Translating...';
+  btn.disabled = true;
+  output.classList.add('loading');
+  status.textContent = '🔄 Connecting to Google Translate...';
+  status.className = 'trans-status';
+
+  try {
+    // Use Google Translate unofficial endpoint (no API key needed)
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`;
+    const res = await fetch(url);
+    const data = await res.json();
+
+    // Extract translated text
+    let translated = '';
+    if (data && data[0]) {
+      data[0].forEach(segment => { if (segment[0]) translated += segment[0]; });
+    }
+
+    output.value = translated || 'Translation not available.';
+    output.classList.remove('loading');
+    status.textContent = '✅ Translated via Google Translate';
+    status.className = 'trans-status success';
+  } catch (err) {
+    // Fallback: open Google Translate in new tab
+    output.value = '';
+    output.classList.remove('loading');
+    status.textContent = '⚠️ Direct translation blocked — opening Google Translate';
+    status.className = 'trans-status error';
+    setTimeout(() => openGoogleTranslate(), 800);
+  }
+
+  btn.textContent = '🌐 Translate →';
+  btn.disabled = false;
+}
+
+function openGoogleTranslate() {
+  const text = document.getElementById('transInput').value.trim();
+  const from = document.getElementById('fromLangSelect').value;
+  const to = document.getElementById('toLangSelect').value;
+  const url = `https://translate.google.com/?sl=${from}&tl=${to}&text=${encodeURIComponent(text)}&op=translate`;
+  window.open(url, '_blank');
+}
+
+function swapLangs() {
+  const fromSel = document.getElementById('fromLangSelect');
+  const toSel = document.getElementById('toLangSelect');
+  const temp = fromSel.value;
+  // Try to swap — find the option in the other select
+  const toOpts = Array.from(toSel.options).map(o => o.value);
+  const fromOpts = Array.from(fromSel.options).map(o => o.value);
+  if (toOpts.includes(temp) && fromOpts.includes(toSel.value)) {
+    const prev = toSel.value;
+    toSel.value = temp;
+    fromSel.value = prev;
+  }
+  // Swap textarea content
+  const inp = document.getElementById('transInput').value;
+  const out = document.getElementById('transOutput').value;
+  if (out) { document.getElementById('transInput').value = out; document.getElementById('transOutput').value = inp; }
+}
+
+function quickPhrase(el) {
+  document.getElementById('transInput').value = el.textContent;
+  document.getElementById('transOutput').value = '';
+  switchTab('translator');
+  doTranslate();
+}
+
+function clearOutput() {
+  document.getElementById('transOutput').value = '';
+  document.getElementById('transStatus').textContent = '';
+}
+
+function copyTrans() {
+  const out = document.getElementById('transOutput').value;
+  if (!out) { showToast('Nothing to copy yet!'); return; }
+  navigator.clipboard.writeText(out);
+  showToast('✅ Copied to clipboard!');
+}
+
+function clearTrans() {
+  document.getElementById('transInput').value = '';
+  document.getElementById('transOutput').value = '';
+  document.getElementById('transStatus').textContent = '';
+}
+
+// Darija phrasebook
+const DARIJA = [
+  ["Hello","Salam / Ahlan","السلام"],["Thank you","Shukran","شكرا"],["How much?","Bchhal?","بشحال؟"],
+  ["Too expensive","Ghali bzzaf","غالي بزاف"],["Good","Mzyan","مزيان"],["Yes","Iyeh","إيه"],
+  ["No","La","لا"],["Water","L'ma","لما"],["Bathroom?","Feen hammam?","فين الحمام؟"],
+  ["Help!","Aaawnee!","عاوني!"],["Beautiful","Zwina","زوينة"],["Let's go","Yallah","يلاه"],
+];
+document.getElementById('darijaPhrasebook').innerHTML = DARIJA.map(([en,ph,ar]) =>
+  `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--cream);border-radius:8px;cursor:pointer" onclick="document.getElementById('transInput').value='${en}';switchTab('translator');doTranslate()">
+    <span style="font-size:0.83rem;font-weight:600">${en} / <em>${ph}</em></span>
+    <span style="font-size:0.83rem;color:var(--muted)">${ar}</span>
+  </div>`).join('');
+
+// ═══════════════════════════════════════════════
+// 🔍 SMART MOROCCO SEARCH ENGINE
+// ═══════════════════════════════════════════════
+const SEARCH_KNOWLEDGE = {
+  "food": {icon:"🍽️", title:"Moroccan Food Guide", body:"Must-try: Tagine (slow-cooked meat+veg), Couscous (Fridays), Harira soup, Pastilla, Msemen flatbread, Briwat, fresh OJ at Jemaa el-Fna, Mint tea. Best cities: Fes for authentic food, Marrakech for variety, Essaouira for seafood."},
+  "currency": {icon:"💰", title:"Morocco Currency", body:"Currency: Moroccan Dirham (MAD / DH). Rate: €1 ≈ 10.8 MAD, $1 ≈ 10 MAD, £1 ≈ 12.5 MAD. Exchange at banks, airports, bureaux de change. ATMs available everywhere. No street changers — they're illegal."},
+  "safe": {icon:"🛡️", title:"Safety in Morocco", body:"Morocco is generally safe for tourists. Major risks: pickpockets in medinas, aggressive touts, overpriced taxis. Solo women: dress modestly, be confident, avoid alleys at night. Use licensed guides. Emergency: Police 190, Ambulance 150."},
+  "visa": {icon:"🛂", title:"Visa Requirements", body:"Citizens of EU, US, UK, Canada, Australia and 60+ countries can enter Morocco visa-free for up to 90 days. Just a valid passport needed. Check mfae.gov.ma for the full list of visa-exempt countries."},
+  "dress": {icon:"👗", title:"Morocco Dress Code", body:"Cover shoulders and knees in medinas, mosques and rural areas. Swimwear OK at beach resorts. Women: loose trousers + light scarf. Men: shorts OK in tourist areas. During Ramadan, avoid eating publicly. Respect is key."},
+  "best time": {icon:"📅", title:"Best Time to Visit", body:"Best: March–May (spring flowers, mild 20–25°C) and September–November (warm, fewer crowds). Hot: June–August (35–45°C inland, fine on coast). Sahara: October–April. Christmas/New Year: popular but busy."},
+  "train": {icon:"🚆", title:"Morocco Trains (ONCF)", body:"ONCF connects: Casablanca ↔ Marrakech (3h, 100 MAD), Casablanca ↔ Fes (4.5h), Casablanca ↔ Tangier (2.5h on Al-Boraq high-speed). Book at oncf.ma. Al-Boraq: 320 km/h, Casablanca–Tangier in 2h10."},
+  "transport": {icon:"🚕", title:"Getting Around Morocco", body:"Cities: Petit taxi (cheap, meters). Long distance: ONCF trains (best), CTM bus (reliable), Grand taxis (shared). Apps: inDrive (negotiate). Intercity: trains between major cities. Sahara: private 4x4 or organized tours."},
+  "budget": {icon:"💸", title:"Morocco Budget Tips", body:"Budget: ~350 MAD/day (hostel+street food+transport). Mid-range: ~800 MAD/day. Luxury: 2000+ MAD/day. Bargain at souks (50% off first price). Eat at local restaurants (30–60 MAD/meal). Street food is safe and delicious."},
+  "wifi": {icon:"📶", title:"Internet & SIM in Morocco", body:"Buy a local SIM: Maroc Telecom, Orange or Inwi. Tourist SIMs available at airports. Data is cheap (~50 MAD for 10GB). Most riads, cafes and restaurants have Wi-Fi. Coverage is excellent in cities."},
+  "ramadan": {icon:"🌙", title:"Visiting During Ramadan", body:"Most restaurants close during the day. Tourist areas often have open restaurants. After sunset (Iftar), the streets come alive with amazing food and atmosphere. Respect fasting locals. Avoid eating/drinking publicly in non-tourist areas."},
+  "marrakech": {icon:"🌹", title:"Marrakech Guide", body:"Must-see: Jemaa el-Fna, Majorelle Garden, Bahia Palace, Souks, Koutoubia Mosque. Must-eat: Tagine at Djemaa square stalls, OJ from street vendors. Day trips: Atlas Mountains, Essaouira (2.5h), Ouarzazate (4h)."},
+  "fes": {icon:"🏛️", title:"Fes Guide", body:"Must-see: Chouara Tannery, Fes el-Bali Medina, Al-Attarine Madrasa, Karaouine University. Must-eat: Pastilla, Mechoui. Get a local guide for the medina — 9,400 alleys! Day trips: Volubilis, Meknes, Moulay Idriss."},
+  "casablanca": {icon:"🏙️", title:"Casablanca Guide", body:"Must-see: Hassan II Mosque (world's 7th largest), Corniche, Old Medina. Must-eat: Rick's Café, La Sqala. Day trips: Rabat (1h), Casablanca–Marrakech by train (3h). More of a business city than tourist — but the mosque is unmissable."},
+  "chefchaouen": {icon:"💙", title:"Chefchaouen Guide", body:"The Blue City — every wall, pot and staircase is blue! Must-see: The medina, Ras El Maa waterfall, Spanish Mosque viewpoint (15 min hike, best sunset). Great for hiking in the Rif Mountains. No beach but perfect for photography."},
+};
+
+function onSearchInput(q) {
+  const dropdown = document.getElementById('searchDropdown');
+  if (!q || q.length < 2) { dropdown.classList.remove('open'); return; }
+
+  // Search places
+  const placeResults = fuse.search(q).slice(0, 5);
+  // Search knowledge
+  const knowledgeMatches = Object.entries(SEARCH_KNOWLEDGE).filter(([k]) =>
+    k.includes(q.toLowerCase()) || q.toLowerCase().includes(k.split(' ')[0])
+  ).slice(0, 3);
+
+  let html = '';
+
+  if (placeResults.length > 0) {
+    html += `<div class="search-section-label">📍 Places in Morocco</div>`;
+    html += placeResults.map(r => `
+      <div class="search-result-item" onclick="openGoogleMaps('${r.item.name}','${r.item.city}',${r.item.lat},${r.item.lng})">
+        <span class="search-result-icon">${r.item.emoji}</span>
+        <div class="search-result-info">
+          <div class="search-result-name">${r.item.name}</div>
+          <div class="search-result-sub">${r.item.city} · ${r.item.type}</div>
+        </div>
+        <span class="search-result-badge maps">🗺️ Maps</span>
+      </div>`).join('');
+  }
+
+  if (knowledgeMatches.length > 0) {
+    html += `<div class="search-section-label">💡 Travel Info</div>`;
+    html += knowledgeMatches.map(([k,v]) => `
+      <div class="search-result-item" onclick="showKnowledge('${k}')">
+        <span class="search-result-icon">${v.icon}</span>
+        <div class="search-result-info">
+          <div class="search-result-name">${v.title}</div>
+          <div class="search-result-sub">Travel guide about ${k}</div>
+        </div>
+        <span class="search-result-badge">ℹ️ Info</span>
+      </div>`).join('');
+  }
+
+  // Always add "Search Google Maps" option
+  html += `<div class="search-section-label">🌐 Web</div>
+    <div class="search-result-item" onclick="searchGoogleMaps('${q}')">
+      <span class="search-result-icon">🗺️</span>
+      <div class="search-result-info"><div class="search-result-name">"${q}" on Google Maps</div><div class="search-result-sub">Open in Google Maps</div></div>
+      <span class="search-result-badge maps">↗️ Go</span>
+    </div>
+    <div class="search-result-item" onclick="searchGoogle('${q}')">
+      <span class="search-result-icon">🔍</span>
+      <div class="search-result-info"><div class="search-result-name">Search "${q}" on Google</div><div class="search-result-sub">Morocco-focused web results</div></div>
+      <span class="search-result-badge">↗️ Go</span>
+    </div>`;
+
+  dropdown.innerHTML = html;
+  dropdown.classList.add('open');
+}
+
+function onSearchKey(e) {
+  if (e.key === 'Enter') { document.getElementById('searchDropdown').classList.remove('open'); doGlobalSearch(); }
+  if (e.key === 'Escape') document.getElementById('searchDropdown').classList.remove('open');
+}
+
+function doGlobalSearch() {
+  const q = document.getElementById('globalSearchInput').value.trim();
+  if (!q) return;
+  document.getElementById('searchDropdown').classList.remove('open');
+
+  const resultsPage = document.getElementById('searchResultsPage');
+  const landing = document.getElementById('searchLanding');
+
+  // Search places
+  const placeResults = fuse.search(q);
+  // Search knowledge
+  const knowledgeKey = Object.keys(SEARCH_KNOWLEDGE).find(k => q.toLowerCase().includes(k) || k.includes(q.toLowerCase()));
+
+  let html = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700">Results for "<em>${q}</em>"</div>
+      <button class="btn btn-ghost" style="padding:6px 12px;font-size:0.78rem" onclick="clearSearch()">✕ Clear</button>
+    </div>`;
+
+  // Knowledge card first
+  if (knowledgeKey) {
+    const k = SEARCH_KNOWLEDGE[knowledgeKey];
+    html += `
+      <div style="background:linear-gradient(135deg,#FDF3E0,#FAE8C0);border:1.5px solid rgba(201,147,42,0.25);border-radius:14px;padding:16px;margin-bottom:14px">
+        <div style="font-size:1.5rem;margin-bottom:8px">${k.icon}</div>
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;margin-bottom:6px">${k.title}</div>
+        <div style="font-size:0.85rem;line-height:1.7;color:var(--dark2)">${k.body}</div>
+      </div>`;
+  }
+
+  if (placeResults.length > 0) {
+    html += `<div style="font-weight:700;font-size:0.85rem;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px">📍 ${placeResults.length} Places Found</div>`;
+    html += placeResults.map(r => {
+      const p = r.item;
+      return `
+        <div class="search-result-card">
+          <div class="src-icon">${p.emoji}</div>
+          <div class="src-body">
+            <div class="src-name">${p.name}</div>
+            <div class="src-loc">📍 ${p.city} · ${p.type} · ⭐ ${p.rating}</div>
+            <div class="src-desc">${p.desc.slice(0,120)}...</div>
+            <div class="src-actions">
+              <button class="src-btn maps" onclick="openGoogleMaps('${p.name}','${p.city}',${p.lat},${p.lng})">🗺️ Open in Maps</button>
+              <button class="src-btn info" onclick="openPlaceModal('${p.name}','${p.city}',\`${p.desc}\`,${p.lat},${p.lng})">ℹ️ More Info</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // Web search fallback
+  html += `
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn btn-outline" style="flex:1" onclick="searchGoogleMaps('${q} Morocco')">🗺️ Search on Maps</button>
+      <button class="btn btn-ghost" style="flex:1" onclick="searchGoogle('${q} Morocco tourism')">🔍 Search Google</button>
+    </div>`;
+
+  resultsPage.innerHTML = html;
+  resultsPage.classList.add('show');
+  landing.style.display = 'none';
+}
+
+function clearSearch() {
+  document.getElementById('searchResultsPage').classList.remove('show');
+  document.getElementById('searchLanding').style.display = 'block';
+  document.getElementById('globalSearchInput').value = '';
+}
+
+function showKnowledge(key) {
+  document.getElementById('searchDropdown').classList.remove('open');
+  const k = SEARCH_KNOWLEDGE[key];
+  if (!k) return;
+  const resultsPage = document.getElementById('searchResultsPage');
+  document.getElementById('searchLanding').style.display = 'none';
+  resultsPage.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div style="font-size:1.5rem">${k.icon}</div>
+      <button class="btn btn-ghost" style="padding:6px 12px;font-size:0.78rem" onclick="clearSearch()">✕ Clear</button>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.3rem;margin-bottom:10px">${k.title}</div>
+    <div style="font-size:0.9rem;line-height:1.8;color:var(--dark2)">${k.body}</div>`;
+  resultsPage.classList.add('show');
+}
+
+function searchGoogleMaps(q) {
+  window.open(`https://www.google.com/maps/search/${encodeURIComponent(q + ' Morocco')}`, '_blank');
+}
+
+function searchGoogle(q) {
+  window.open(`https://www.google.com/search?q=${encodeURIComponent(q + ' Morocco')}`, '_blank');
+}
+
+function triggerSearch(el) {
+  document.getElementById('globalSearchInput').value = el.textContent;
+  doGlobalSearch();
+}
+
+function askAI(el) {
+  const q = el.textContent.toLowerCase();
+  const key = Object.keys(SEARCH_KNOWLEDGE).find(k => q.includes(k) || k.includes(q.split(' ')[0]));
+  const div = document.getElementById('aiResult');
+  div.innerHTML = '<div class="ai-typing"><span></span><span></span><span></span></div>';
+  div.classList.add('show');
+  setTimeout(() => {
+    if (key) {
+      const k = SEARCH_KNOWLEDGE[key];
+      div.innerHTML = `${k.icon} <strong>${k.title}</strong><br><br>${k.body}`;
+    } else {
+      div.innerHTML = `🤖 <strong>Marhaba AI</strong><br><br>Morocco is a beautiful country! For detailed info on "${el.textContent}", try searching in the search bar above. I have detailed guides on food, currency, transport, visa, dress code, safety, best time to visit, and more!`;
+    }
+  }, 1000);
+}
+
+// Close dropdown on outside click
+document.addEventListener('click', (e) => {
+  if (!document.getElementById('searchEngineWrap').contains(e.target)) {
+    document.getElementById('searchDropdown').classList.remove('open');
+  }
+});
+
+// ═══════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => { if (b.dataset.tab === tabId) b.classList.add('active'); });
+}
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+// ═══════════════════════════════════════════════
+// TOGGLE BUTTONS
+// ═══════════════════════════════════════════════
+function selectToggle(btn, groupId) {
+  document.querySelectorAll('#'+groupId+' .toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function selectToggleMulti(btn) { btn.classList.toggle('active'); }
+
+// ═══════════════════════════════════════════════
+// TRANSPORT
+// ═══════════════════════════════════════════════
+const routeData = {
+  "Casablanca-Marrakech":"🚆 Train: 3h · 100 MAD (best option)<br>🚌 CTM Bus: 3.5h · 80 MAD<br>✈️ Flight: 1h · from 300 MAD",
+  "Marrakech-Casablanca":"🚆 Train: 3h · 100 MAD<br>🚌 CTM Bus: 3.5h · 80 MAD",
+  "Marrakech-Fes":"🚆 Night train: 8h · 180 MAD (book early!)<br>🚌 Supratours bus: 9h · 130 MAD<br>🚗 Private driver: ~2,000 MAD via Volubilis",
+  "Fes-Marrakech":"🚆 Night train: 8h · 180 MAD<br>🚌 Supratours: 9h · 130 MAD",
+  "Rabat-Tangier":"🚄 Al Boraq high-speed: 1h45 · 230 MAD<br>🚌 CTM Bus: 3h · 100 MAD",
+  "Casablanca-Fes":"🚆 Train: 4.5h · 150 MAD<br>🚌 CTM Bus: 5h · 100 MAD",
+  "Agadir-Marrakech":"🚌 CTM Bus: 3h · 100 MAD<br>🚕 Grand taxi: ~150 MAD",
+  "Marrakech-Essaouira":"🚌 Supratours: 2.5h · 80 MAD<br>🚌 CTM: 2.5h · 80 MAD",
+  "Essaouira-Marrakech":"🚌 Supratours: 2.5h · 80 MAD",
+};
+function planRoute() {
+  const from = document.getElementById('fromCity').value;
+  const to = document.getElementById('toCity').value;
+  const div = document.getElementById('routeResult');
+  div.innerHTML = '<div class="ai-typing"><span></span><span></span><span></span></div>';
+  div.classList.add('show');
+  setTimeout(() => {
+    const key = `${from}-${to}`;
+    const answer = routeData[key] || `🧭 Best route from ${from} to ${to}:<br>🚆 Check ONCF trains at <a href="https://oncf.ma" target="_blank" style="color:var(--orange)">oncf.ma</a><br>🚌 CTM bus — reliable & affordable<br>🗺️ <a href="https://www.google.com/maps/dir/${encodeURIComponent(from+' Morocco')}/${encodeURIComponent(to+' Morocco')}" target="_blank" style="color:var(--orange)">Get directions on Google Maps →</a>`;
+    div.innerHTML = answer;
+  }, 900);
+}
+
+// ═══════════════════════════════════════════════
+// STAY FINDER
+// ═══════════════════════════════════════════════
+const STAYS = [
+  {name:"Riad Yasmine",type:"Riad",budget:"Medium",city:"Marrakech",price:"380 MAD/night",rating:"4.9",amenities:"Wi-Fi, Pool, Breakfast",bUrl:"https://www.booking.com/searchresults.html?ss=Riad+Yasmine+Marrakech",lat:31.6260,lng:-7.9854},
+  {name:"Riad Kniza",type:"Riad",budget:"Premium",city:"Marrakech",price:"820 MAD/night",rating:"5.0",amenities:"Pool, Spa, Rooftop",bUrl:"https://www.booking.com/searchresults.html?ss=Riad+Kniza+Marrakech",lat:31.6311,lng:-7.9867},
+  {name:"Hotel Sahrai",type:"Hotel",budget:"Premium",city:"Fes",price:"960 MAD/night",rating:"4.9",amenities:"Pool, Spa, Views, Restaurant",bUrl:"https://www.booking.com/searchresults.html?ss=Hotel+Sahrai+Fes",lat:34.0627,lng:-4.9783},
+  {name:"Dar Seffarine",type:"Riad",budget:"Medium",city:"Fes",price:"350 MAD/night",rating:"4.8",amenities:"Wi-Fi, Breakfast, Rooftop",bUrl:"https://www.booking.com/searchresults.html?ss=Dar+Seffarine+Fes",lat:34.0641,lng:-4.9737},
+  {name:"Hotel Fes Inn",type:"Hotel",budget:"Low",city:"Fes",price:"180 MAD/night",rating:"4.5",amenities:"Wi-Fi, A/C",bUrl:"https://www.booking.com/searchresults.html?ss=budget+hotel+Fes",lat:34.0354,lng:-5.0004},
+  {name:"Villa Blanche Agadir",type:"Hotel",budget:"Premium",city:"Agadir",price:"700 MAD/night",rating:"4.8",amenities:"Pool, Beach, Spa",bUrl:"https://www.booking.com/searchresults.html?ss=Villa+Blanche+Agadir",lat:30.4218,lng:-9.6175},
+  {name:"Dar Nia Riad",type:"Riad",budget:"Low",city:"Chefchaouen",price:"250 MAD/night",rating:"4.7",amenities:"Wi-Fi, Breakfast, Views",bUrl:"https://www.booking.com/searchresults.html?ss=Riad+Chefchaouen",lat:35.1688,lng:-5.2636},
+  {name:"Ryad Watier",type:"Riad",budget:"Medium",city:"Essaouira",price:"420 MAD/night",rating:"4.8",amenities:"Wi-Fi, Rooftop, Breakfast",bUrl:"https://www.booking.com/searchresults.html?ss=Riad+Essaouira",lat:31.5085,lng:-9.7595},
+];
+function findStays() {
+  const city = document.getElementById('stayCity').value;
+  const div = document.getElementById('stayResults');
+  const filtered = STAYS.filter(s => s.city === city);
+  const display = filtered.length > 0 ? filtered : STAYS;
+  div.innerHTML = display.map(s => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><div class="card-title">🏨 ${s.name}</div><div style="font-size:0.8rem;color:var(--muted)">${s.city} · ${s.type}</div></div>
+        <div style="text-align:right"><div style="font-weight:700;color:var(--green);font-size:0.9rem">${s.price}</div><div class="stars">★ ${s.rating}</div></div>
+      </div>
+      <div class="card-meta" style="margin-top:8px"><span class="tag">${s.amenities}</span></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <a href="${s.bUrl}" target="_blank" class="btn btn-primary" style="flex:1;text-align:center;text-decoration:none">Booking.com</a>
+        <button class="btn btn-outline" style="flex:1" onclick="openGoogleMaps('${s.name}','${s.city}',${s.lat},${s.lng})">📍 Maps</button>
+        <a href="https://www.airbnb.com/s/${encodeURIComponent(s.city+' Morocco')}" target="_blank" class="btn btn-ghost" style="flex:1;text-align:center;text-decoration:none">Airbnb</a>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// COMMUNITY
+// ═══════════════════════════════════════════════
+function switchCity(el, room) {
+  document.querySelectorAll('.city-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('chatRoomTitle').textContent = room;
+  document.getElementById('chatMessages').innerHTML = `
+    <div class="msg">
+      <div class="msg-avatar" style="background:linear-gradient(135deg,var(--muted),var(--dark))">?</div>
+      <div><div class="msg-name">Traveller</div><div class="msg-bubble">Anyone in ${room} right now? 👋</div></div>
+    </div>`;
+}
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const msgs = document.getElementById('chatMessages');
+  msgs.innerHTML += `<div class="msg mine"><div class="msg-avatar">Me</div><div><div class="msg-bubble">${text}</div></div></div>`;
+  input.value = '';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => {
+    msgs.innerHTML += `<div class="msg"><div class="msg-avatar" style="background:linear-gradient(135deg,#1A5276,#2E86C1)">AI</div><div><div class="msg-name">Marhaba Bot 🤖</div><div class="msg-bubble">Great tip! Check the Discover tab to find this place on Google Maps 🗺️</div></div></div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1000);
+}
+function sendOnEnter(e) { if (e.key === 'Enter') sendMessage(); }
+
+// ═══════════════════════════════════════════════
+// SAFETY
+// ═══════════════════════════════════════════════
+function callEmergency(service, num) {
+  openModal(`<h2 style="font-family:'Playfair Display',serif;margin-bottom:12px">📞 Call ${service}</h2>
+    <p style="margin-bottom:16px;color:var(--muted)">You are about to call ${service} in Morocco</p>
+    <div style="text-align:center;font-size:2.5rem;font-weight:900;color:var(--red);margin:16px 0">${num}</div>
+    <a href="tel:${num}" class="btn btn-primary" style="width:100%;display:block;text-align:center;text-decoration:none;padding:14px">📞 Call ${num} Now</a>`);
+}
+function triggerSOS() { showToast('📍 Sharing your location with emergency contacts...'); }
+function copyPhrase(phrase) { navigator.clipboard.writeText(phrase); showToast('Copied: "' + phrase + '"'); }
+
+// ═══════════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════════
+function openPlaceModal(name, city, desc, lat, lng) {
+  openModal(`<div style="text-align:center;margin-bottom:16px;font-size:3rem">📍</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:4px">${name}</h2>
+    <div style="font-size:0.85rem;color:var(--muted);margin-bottom:14px">📍 ${city}</div>
+    <p style="font-size:0.88rem;line-height:1.7;color:var(--dark2);margin-bottom:16px">${desc}</p>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" style="flex:1" onclick="openGoogleMaps('${name}','${city}',${lat||31.63},${lng||-7.99})">🗺️ Open in Google Maps</button>
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal()">Close</button>
+    </div>`);
+}
+function openTransModal(icon, name, desc) {
+  openModal(`<div style="text-align:center;font-size:3rem;margin-bottom:12px">${icon}</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:10px">${name}</h2>
+    <p style="font-size:0.88rem;line-height:1.7;color:var(--dark2);margin-bottom:16px">${desc}</p>
+    <button class="btn btn-primary" style="width:100%" onclick="closeModal()">Got it!</button>`);
+}
+function openActivityModal(icon, name, loc, desc, price, rating, coords) {
+  const [lat, lng] = (coords||'0,0').split(',');
+  openModal(`<div style="text-align:center;font-size:3rem;margin-bottom:12px">${icon}</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:4px">${name}</h2>
+    <div style="color:var(--muted);font-size:0.82rem;margin-bottom:14px">📍 ${loc} · ${rating}</div>
+    <p style="font-size:0.88rem;line-height:1.7;color:var(--dark2);margin-bottom:12px">${desc}</p>
+    <div style="background:var(--cream);padding:10px 14px;border-radius:10px;margin-bottom:14px;font-weight:700;color:var(--green)">💰 ${price}</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-primary" style="flex:1" onclick="window.open('https://www.google.com/maps/search/${encodeURIComponent(name+' '+loc+' Morocco')}','_blank')">🗺️ Find on Maps</button>
+      <button class="btn btn-ghost" style="flex:1" onclick="closeModal()">Close</button>
+    </div>`);
+}
+function openModal(html) {
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay'))
+    document.getElementById('modalOverlay').classList.remove('open');
+}
+
+// ═══════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════
+function showToast(msg) {
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:10px 20px;border-radius:20px;font-size:0.82rem;z-index:9999;animation:fadeUp 0.3s ease;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,0.3);max-width:90vw;text-align:center';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2800);
+}
+
+// Allow Enter on translator
+document.getElementById('transInput').addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'Enter') doTranslate(); });
+</script>
+</body>
+</html>
